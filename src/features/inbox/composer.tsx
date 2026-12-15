@@ -83,7 +83,9 @@ export function Composer({
     const node = textareaRef.current
     if (!node) return
     node.style.height = '0px'
-    node.style.height = `${Math.min(node.scrollHeight, 132)}px`
+    // scrollHeight no incluye el borde; sin sumarlo aparece una barra de 2px.
+    const border = node.offsetHeight - node.clientHeight
+    node.style.height = `${Math.min(node.scrollHeight + border, 132)}px`
   }, [text])
 
   function sendMessage() {
