@@ -168,11 +168,7 @@ export function ChatHeader({
               else runHandoff('pause')
             }}
             disabled={!detail || handoffPending}
-            aria-label={
-              status === 'humano'
-                ? 'Retomar el bot. Si la ventana está abierta, el cliente recibirá un aviso.'
-                : 'Pausar el bot'
-            }
+            aria-label={status === 'humano' ? 'Retomar el bot' : 'Pausar el bot'}
           >
             {status === 'humano' ? (
               <PlayIcon className="size-4" aria-hidden="true" />
@@ -204,12 +200,7 @@ export function ChatHeader({
         open={resumeOpen}
         onOpenChange={setResumeOpen}
         title="Retomar el bot"
-        description={
-          <>
-            El bot volverá a responder automáticamente en esta conversación. Si la ventana de 24
-            h sigue abierta, también se enviará un aviso al cliente.
-          </>
-        }
+        description="El bot volverá a responder automáticamente en esta conversación."
         confirmLabel="Retomar bot"
         isPending={handoffPending}
         onConfirm={() => runHandoff('resume')}

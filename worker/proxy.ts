@@ -8,7 +8,7 @@
  */
 
 export interface Env {
-  /** URL base del backend, sin barra final. Ej.: https://api.bygrow.com.co */
+  /** URL base del backend, sin barra final. Ej.: https://inbox-api.bygrow.com.co */
   BACKEND_URL?: string
 }
 

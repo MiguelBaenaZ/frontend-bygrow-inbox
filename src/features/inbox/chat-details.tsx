@@ -658,7 +658,7 @@ export function ChatDetails({
         open={resumeOpen}
         onOpenChange={setResumeOpen}
         title="Retomar el bot"
-        description="El bot volverá a responder. Si la ventana de 24 h sigue abierta, se enviará un aviso al cliente."
+        description="El bot volverá a responder en esta conversación."
         confirmLabel="Retomar bot"
         isPending={actions.handoff.isPending}
         onConfirm={() => runHandoff('resume')}

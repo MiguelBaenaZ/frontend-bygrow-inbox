@@ -65,7 +65,7 @@ src/
 
 - **Recomendado:** mismo dominio con reverse proxy para `/api` y `/media` hacia
   el backend, y `VITE_API_URL` vacío.
-- **API en otro dominio:** `VITE_API_URL=https://api.bygrow.com.co`. El backend
+- **API en otro dominio:** `VITE_API_URL=https://inbox-api.bygrow.com.co`. El backend
   debe permitir CORS con credenciales para el origen exacto del frontend y la
   cookie debe usar `SameSite=None; Secure`. Ajusta `connect-src`, `img-src` y
   `media-src` en `public/_headers`.
@@ -86,7 +86,7 @@ sesión funciona sin CORS y `VITE_API_URL` se deja vacío.
 2. Build command: `npm run build` · Deploy command: `npx wrangler deploy`.
 3. En **Settings → Variables and Secrets** define `BACKEND_URL` (sin barra final):
    - Mientras el backend corra en tu PC: la URL fija del túnel de ngrok.
-   - Con el backend desplegado: `https://api.bygrow.com.co`.
+   - Con el backend desplegado: `https://inbox-api.bygrow.com.co`.
 4. Cambiar de backend es solo editar `BACKEND_URL` y volver a desplegar
    (`keep_vars` conserva la variable entre despliegues).
 5. Dominio propio: **Settings → Domains & Routes → Add → Custom domain**.
