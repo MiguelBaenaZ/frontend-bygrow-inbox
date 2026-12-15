@@ -167,7 +167,7 @@ export function AiSettingsPage() {
             <h1 className="font-display text-[23px] leading-none font-semibold tracking-[-0.04em]">
               Asistente de IA
             </h1>
-            <p className="mt-1 text-[12px] text-muted-foreground">
+            <p className="mt-1 text-small text-muted-foreground">
               Configura cómo se presenta, qué sabe y cómo responde el asistente de WhatsApp.
             </p>
           </div>
@@ -376,7 +376,7 @@ function AiSettingsEditor({ initial }: { initial: AiSettingsResponse }) {
                     title={`Ir a ${label}`}
                     onClick={() => scrollToSection(id)}
                     className={cn(
-                      'inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full border px-2.5 text-[12px] font-medium transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none',
+                      'inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full border px-2.5 text-small font-medium transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none',
                       isActive
                         ? 'border-primary/30 bg-active text-foreground'
                         : 'border-border bg-sheet text-muted-foreground hover:bg-muted hover:text-foreground',
@@ -648,7 +648,7 @@ function AiSettingsEditor({ initial }: { initial: AiSettingsResponse }) {
                 description="Opciones técnicas del modelo. Cambiar el modelo puede romper las respuestas si el nombre no es válido."
               >
                 <details className="group rounded-xl border border-border bg-sheet">
-                  <summary className="flex cursor-pointer list-none items-center justify-between gap-3 rounded-xl px-4 py-3 text-[13px] font-medium text-foreground transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-3 rounded-xl px-4 py-3 text-body font-medium text-foreground transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none">
                     <span>Configuración del modelo</span>
                     <ChevronDownIcon
                       className="size-4 shrink-0 text-muted-foreground transition-transform group-open:rotate-180"
@@ -657,7 +657,7 @@ function AiSettingsEditor({ initial }: { initial: AiSettingsResponse }) {
                   </summary>
 
                   <div className="space-y-5 border-t border-border px-4 py-4">
-                    <div className="rounded-md bg-warning-soft px-3 py-2.5 text-[12px] leading-5 text-warning-ink">
+                    <div className="rounded-md bg-warning-soft px-3 py-2.5 text-small leading-5 text-warning-ink">
                       Cambiar el modelo puede romper las respuestas si el nombre no es válido. Si no
                       estás seguro, deja el campo vacío para usar el modelo del sistema.
                     </div>
@@ -687,7 +687,7 @@ function AiSettingsEditor({ initial }: { initial: AiSettingsResponse }) {
                       <div className="flex items-center justify-between gap-3">
                         <div>
                           <Label htmlFor="temperature-default">Por defecto del proveedor</Label>
-                          <p className="mt-1 text-[11px] leading-4 text-muted-foreground">
+                          <p className="mt-1 text-meta leading-4 text-muted-foreground">
                             Cuando está activo, no se envía una temperatura propia.
                           </p>
                         </div>
@@ -708,7 +708,7 @@ function AiSettingsEditor({ initial }: { initial: AiSettingsResponse }) {
                           <Label htmlFor="temperature">Temperatura</Label>
                           <output
                             htmlFor="temperature"
-                            className="num text-[12px] font-medium text-foreground"
+                            className="num text-small font-medium text-foreground"
                           >
                             {settings.temperature === null
                               ? 'Por defecto del proveedor'
@@ -731,7 +731,7 @@ function AiSettingsEditor({ initial }: { initial: AiSettingsResponse }) {
                         />
                         <p
                           id="temperature-hint"
-                          className="mt-1 text-[11px] leading-4 text-muted-foreground"
+                          className="mt-1 text-meta leading-4 text-muted-foreground"
                         >
                           0 = respuestas más predecibles · 1 = respuestas más creativas.
                         </p>
@@ -785,7 +785,7 @@ function AiSettingsEditor({ initial }: { initial: AiSettingsResponse }) {
                 title="Restablecer configuración"
                 description="Vuelve a la configuración vacía del sistema. Es una acción destructiva y queda registrada como una versión nueva."
               >
-                <p className="max-w-[460px] text-[13px] leading-5 text-muted-foreground">
+                <p className="max-w-[460px] text-body leading-5 text-muted-foreground">
                   Se perderán todos los textos, servicios, reglas y mensajes personalizados. Si
                   guardaste cambios antes, podrás recuperarlos desde el historial.
                 </p>
@@ -808,7 +808,7 @@ function AiSettingsEditor({ initial }: { initial: AiSettingsResponse }) {
       {feedback?.kind === 'success' ? (
         <div
           role="status"
-          className="flex items-start gap-2 border-t border-border bg-brote-soft px-4 py-2.5 text-[13px] leading-5 text-brote-ink sm:px-5"
+          className="flex items-start gap-2 border-t border-border bg-brote-soft px-4 py-2.5 text-body leading-5 text-brote-ink sm:px-5"
         >
           <CheckIcon className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
           <span>{feedback.message}</span>
@@ -838,7 +838,7 @@ function AiSettingsEditor({ initial }: { initial: AiSettingsResponse }) {
 
       <footer className="shrink-0 border-t border-border bg-sheet px-4 py-3 sm:px-5">
         <div className="mx-auto flex w-full max-w-[1040px] flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[12px] text-muted-foreground">
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-small text-muted-foreground">
             <span title={updatedAt ? formatDateTime(updatedAt) : undefined}>
               Versión <span className="num font-medium text-foreground">{version}</span>, guardada{' '}
               <span className="num">{relativeUpdatedAt}</span>

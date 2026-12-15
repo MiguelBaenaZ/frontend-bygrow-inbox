@@ -31,8 +31,8 @@ function ProfileReadView({ profile }: { profile: ChatProfile }) {
             const value = profile[field.key]
             return (
               <div key={field.key} className="grid gap-0.5 py-1.5">
-                <dt className="text-[11px] leading-4 text-muted-foreground">{field.label}</dt>
-                <dd className="min-w-0 text-[12px] leading-4 font-medium break-words text-foreground">
+                <dt className="text-meta leading-4 text-muted-foreground">{field.label}</dt>
+                <dd className="min-w-0 text-small leading-4 font-medium break-words text-foreground">
                   {field.key === 'email' && isEmail(value) ? (
                     <a href={`mailto:${value}`} className="break-all hover:underline">
                       {value}
@@ -49,7 +49,7 @@ function ProfileReadView({ profile }: { profile: ChatProfile }) {
 
       {listRows.map((field) => (
         <div key={field.key}>
-          <h4 className="text-[11px] leading-4 text-muted-foreground">{field.label}</h4>
+          <h4 className="text-meta leading-4 text-muted-foreground">{field.label}</h4>
           <ul className="mt-1.5 flex flex-wrap gap-1.5" aria-label={field.label}>
             {profile[field.key].map((item, index) => (
               <li key={`${field.key}-${index}`} className="max-w-full">
@@ -84,10 +84,10 @@ export function ProfileCard({ chatId, profile }: ProfileCardProps) {
     <section className="border-b border-border px-4 py-4" aria-labelledby={`${regionId}-title`}>
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <h3 id={`${regionId}-title`} className="text-[13px] font-semibold text-foreground">
+          <h3 id={`${regionId}-title`} className="text-body font-semibold text-foreground">
             Datos del cliente
           </h3>
-          <p className="mt-0.5 text-[11px] leading-4 text-muted-foreground">
+          <p className="mt-0.5 text-meta leading-4 text-muted-foreground">
             Información de contacto y contexto comercial.
           </p>
         </div>
@@ -115,7 +115,7 @@ export function ProfileCard({ chatId, profile }: ProfileCardProps) {
       ) : hasData ? (
         <ProfileReadView profile={value} />
       ) : (
-        <p className="mt-3 text-[12px] leading-5 text-muted-foreground">
+        <p className="mt-3 text-small leading-5 text-muted-foreground">
           Aún no hay datos del cliente. Usa «Editar» para agregarlos.
         </p>
       )}

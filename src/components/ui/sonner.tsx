@@ -16,7 +16,7 @@ function Toaster({ ...props }: ToasterProps) {
           toast:
             'font-sans !rounded-lg !border !border-border !bg-sheet !text-foreground !shadow-[var(--shadow-float)]',
           title: '!text-sm !font-semibold',
-          description: '!text-[13px] !text-muted-foreground',
+          description: '!text-body !text-muted-foreground',
           actionButton: '!bg-primary !text-primary-foreground !font-medium',
           cancelButton: '!bg-muted !text-foreground',
           closeButton: '!bg-sheet !border-border !text-muted-foreground',

@@ -50,7 +50,7 @@ export function SettingsSection({
             </h2>
             <p
               id={descriptionId}
-              className="mt-1 max-w-[340px] text-[12px] leading-5 text-muted-foreground sm:text-[13px]"
+              className="mt-1 max-w-[340px] text-small leading-5 text-muted-foreground sm:text-body"
             >
               {description}
             </p>
@@ -78,7 +78,7 @@ export function CharacterCount({ id, value, max }: { id?: string; value: string;
     <span
       id={id}
       className={cn(
-        'num text-[11px] leading-4 whitespace-nowrap',
+        'num text-meta leading-4 whitespace-nowrap',
         overLimit ? 'font-medium text-destructive' : 'text-muted-foreground',
       )}
     >
@@ -120,12 +120,12 @@ export function Field({ id, label, value, error, hint, max, children }: FieldPro
       </div>
       {children({ 'aria-invalid': Boolean(error), 'aria-describedby': describedBy })}
       {hint ? (
-        <p id={hintId} className="text-[11px] leading-4 text-muted-foreground">
+        <p id={hintId} className="text-meta leading-4 text-muted-foreground">
           {hint}
         </p>
       ) : null}
       {error ? (
-        <p id={errorId} className="text-[12px] leading-4 text-destructive">
+        <p id={errorId} className="text-small leading-4 text-destructive">
           {error}
         </p>
       ) : null}

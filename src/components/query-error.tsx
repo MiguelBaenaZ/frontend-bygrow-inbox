@@ -29,7 +29,7 @@ export function QueryError({
     >
       <CircleAlertIcon className="mb-2 size-4 text-destructive" aria-hidden="true" />
       <p className="text-sm font-medium text-foreground">{title}</p>
-      <p className="mt-1 max-w-sm text-[13px] leading-5 text-muted-foreground">{description}</p>
+      <p className="mt-1 max-w-sm text-body leading-5 text-muted-foreground">{description}</p>
       {onRetry ? (
         <Button variant="outline" size="sm" className="mt-4" onClick={onRetry}>
           Reintentar

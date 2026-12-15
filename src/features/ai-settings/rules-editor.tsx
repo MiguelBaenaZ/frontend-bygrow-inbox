@@ -27,15 +27,15 @@ export function RulesEditor({ rules, limits, errors, onChange }: RulesEditorProp
   return (
     <div className="space-y-3">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <p className="max-w-[440px] text-[12px] leading-5 text-muted-foreground">
+        <p className="max-w-[440px] text-small leading-5 text-muted-foreground">
           Frases cortas que el asistente debe respetar siempre.
         </p>
-        <span className="num text-[11px] text-muted-foreground">
+        <span className="num text-meta text-muted-foreground">
           {rules.length} / {limits.maxRules} reglas
         </span>
       </div>
 
-      {errors.rules ? <p className="text-[12px] text-destructive">{errors.rules}</p> : null}
+      {errors.rules ? <p className="text-small text-destructive">{errors.rules}</p> : null}
 
       {rules.length > 0 ? (
         <ol className="space-y-2">
@@ -76,7 +76,7 @@ export function RulesEditor({ rules, limits, errors, onChange }: RulesEditorProp
         </ol>
       ) : (
         <div className="rounded-lg border border-dashed border-border px-4 py-5 text-center">
-          <p className="text-[13px] text-muted-foreground">
+          <p className="text-body text-muted-foreground">
             Aún no hay reglas. Agrega la primera, por ejemplo: «Nunca ofrezcas descuentos».
           </p>
         </div>
@@ -94,7 +94,7 @@ export function RulesEditor({ rules, limits, errors, onChange }: RulesEditorProp
           Agregar regla
         </Button>
         {atLimit ? (
-          <p className="text-[11px] text-muted-foreground">
+          <p className="text-meta text-muted-foreground">
             Llegaste al máximo de {limits.maxRules} reglas.
           </p>
         ) : null}

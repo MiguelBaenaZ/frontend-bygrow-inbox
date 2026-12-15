@@ -90,9 +90,9 @@ function DetailsSection({
 }) {
   return (
     <section className={cn('px-4 py-4', className)}>
-      <h3 className="text-[13px] font-semibold text-foreground">{title}</h3>
+      <h3 className="text-body font-semibold text-foreground">{title}</h3>
       {description ? (
-        <p className="mt-0.5 text-[11px] leading-4 text-muted-foreground">{description}</p>
+        <p className="mt-0.5 text-meta leading-4 text-muted-foreground">{description}</p>
       ) : null}
       <div className="mt-3">{children}</div>
     </section>
@@ -110,10 +110,10 @@ function DataRow({
 }) {
   return (
     <div className="flex items-start justify-between gap-3 py-1.5">
-      <dt className="shrink-0 text-[11px] text-muted-foreground">{label}</dt>
+      <dt className="shrink-0 text-meta text-muted-foreground">{label}</dt>
       <dd
         className={cn(
-          'min-w-0 break-words text-right text-[12px] leading-4 font-medium text-foreground',
+          'min-w-0 break-words text-right text-small leading-4 font-medium text-foreground',
           mono && 'num',
         )}
       >
@@ -305,12 +305,12 @@ export function ChatDetails({
       <div
         className={cn(
           'flex h-14 shrink-0 items-center justify-between border-b border-border pl-4',
-          inSheet ? 'pr-12' : 'pr-2',
+          inSheet ? 'pr-12 pointer-coarse:pr-14' : 'pr-2',
         )}
       >
         <div className="flex items-center gap-2">
           <h2 className="font-display text-[15px] font-semibold tracking-tight">Detalle</h2>
-          <span className="text-[11px] text-muted-foreground">Contacto</span>
+          <span className="text-meta text-muted-foreground">Contacto</span>
         </div>
         {isAdmin ? (
           <DropdownMenu>
@@ -369,8 +369,8 @@ export function ChatDetails({
                   size="lg"
                 />
                 <div className="min-w-0 flex-1 pt-0.5">
-                  <p className="truncate text-[14px] leading-5 font-semibold">{name}</p>
-                  <p className="truncate text-[12px] text-muted-foreground">
+                  <p className="truncate text-title leading-5 font-semibold">{name}</p>
+                  <p className="truncate text-small text-muted-foreground">
                     {chat?.phone ? formatPhone(chat.phone) : chat ? contactHandle(chat) : chatId}
                   </p>
                   <div className="mt-1.5 flex flex-wrap items-center gap-1">
@@ -400,7 +400,7 @@ export function ChatDetails({
                         <button
                           type="button"
                           onClick={() => copyValue(chat.phone ?? '', 'Teléfono')}
-                          className="rounded p-0.5 text-muted-foreground hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+                          className="rounded p-0.5 pointer-coarse:relative pointer-coarse:after:absolute pointer-coarse:after:-inset-3 pointer-coarse:after:content-[''] text-muted-foreground hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
                           aria-label="Copiar teléfono"
                         >
                           <CopyIcon className="size-3" aria-hidden="true" />
@@ -419,7 +419,7 @@ export function ChatDetails({
                       <button
                         type="button"
                         onClick={() => copyValue(chatId, 'ID')}
-                        className="rounded p-0.5 text-muted-foreground hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+                        className="rounded p-0.5 pointer-coarse:relative pointer-coarse:after:absolute pointer-coarse:after:-inset-3 pointer-coarse:after:content-[''] text-muted-foreground hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
                         aria-label="Copiar identificador"
                       >
                         <CopyIcon className="size-3" aria-hidden="true" />
@@ -441,7 +441,7 @@ export function ChatDetails({
                 <div className="flex items-center justify-between gap-2">
                   <span
                     className={cn(
-                      'inline-flex items-center gap-1.5 text-[12px] font-medium',
+                      'inline-flex items-center gap-1.5 text-small font-medium',
                       windowOpenNow ? 'text-foreground' : 'text-muted-foreground',
                     )}
                   >
@@ -454,7 +454,7 @@ export function ChatDetails({
                     />
                     {windowOpenNow ? 'Abierta' : 'Cerrada'}
                   </span>
-                  <span className="num text-[11px] text-muted-foreground">
+                  <span className="num text-meta text-muted-foreground">
                     {meta?.expiresAt && windowOpenNow
                       ? formatWindowRemaining(meta.expiresAt, now)
                       : 'Sin respuesta libre'}
@@ -496,13 +496,13 @@ export function ChatDetails({
               <div id="contact-consent" className="rounded-lg border border-border bg-raised p-3">
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">
-                    <p className="text-[12px] font-medium">Opt-in</p>
-                    <p className="mt-0.5 text-[11px] leading-4 text-muted-foreground">
+                    <p className="text-small font-medium">Opt-in</p>
+                    <p className="mt-0.5 text-meta leading-4 text-muted-foreground">
                       {meta?.optInAt
                         ? `${formatDate(meta.optInAt)} · ${formatTime(meta.optInAt)}`
                         : 'Sin evidencia registrada'}
                     </p>
-                    <p className="mt-0.5 text-[11px] leading-4 text-muted-foreground">
+                    <p className="mt-0.5 text-meta leading-4 text-muted-foreground">
                       {formatOptInSource(meta?.optInSource ?? null)}
                     </p>
                   </div>
@@ -516,13 +516,13 @@ export function ChatDetails({
                 <div className="my-3 h-px bg-border" />
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">
-                    <p className="text-[12px] font-medium">Opt-out</p>
-                    <p className="mt-0.5 text-[11px] leading-4 text-muted-foreground">
+                    <p className="text-small font-medium">Opt-out</p>
+                    <p className="mt-0.5 text-meta leading-4 text-muted-foreground">
                       {meta?.optOutAt
                         ? `${formatDate(meta.optOutAt)} · ${formatTime(meta.optOutAt)}`
                         : 'Sin evidencia registrada'}
                     </p>
-                    <p className="mt-0.5 text-[11px] leading-4 text-muted-foreground">
+                    <p className="mt-0.5 text-meta leading-4 text-muted-foreground">
                       {formatOptInSource(meta?.optOutSource ?? null)}
                     </p>
                   </div>
@@ -534,7 +534,7 @@ export function ChatDetails({
                   />
                 </div>
               </div>
-              <div className="mt-2.5 flex items-start gap-2 text-[11px] leading-4 text-muted-foreground">
+              <div className="mt-2.5 flex items-start gap-2 text-meta leading-4 text-muted-foreground">
                 <ShieldCheckIcon className="mt-0.5 size-3.5 shrink-0" aria-hidden="true" />
                 <span>
                   {meta?.canSendProactive
@@ -553,7 +553,7 @@ export function ChatDetails({
                 <div>
                   <label
                     htmlFor="lead-stage"
-                    className="mb-1.5 block text-[11px] font-medium text-muted-foreground"
+                    className="mb-1.5 block text-meta font-medium text-muted-foreground"
                   >
                     Etapa del lead
                   </label>
@@ -579,8 +579,8 @@ export function ChatDetails({
                   <div className="flex min-w-0 items-center gap-2">
                     <BotIcon className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
                     <div>
-                      <p className="text-[12px] font-medium">Bot</p>
-                      <p className="text-[11px] text-muted-foreground">
+                      <p className="text-small font-medium">Bot</p>
+                      <p className="text-meta text-muted-foreground">
                         {status === 'humano' ? 'Pausado' : 'Respondiendo'}
                       </p>
                     </div>
@@ -620,8 +620,8 @@ export function ChatDetails({
 
             {isAdmin ? (
               <section className="border-t border-border px-4 pt-4 pb-5">
-                <h3 className="text-[13px] font-semibold text-foreground">Administración</h3>
-                <p className="mt-0.5 text-[11px] leading-4 text-muted-foreground">
+                <h3 className="text-body font-semibold text-foreground">Administración</h3>
+                <p className="mt-0.5 text-meta leading-4 text-muted-foreground">
                   El borrado es definitivo. También se elimina la media que ya no esté referenciada.
                 </p>
                 <Button

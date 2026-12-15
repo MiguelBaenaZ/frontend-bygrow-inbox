@@ -60,7 +60,7 @@ function NavRow({
       onClick={onNavigate}
       className={({ isActive }) =>
         cn(
-          'group flex min-h-9 items-center gap-2.5 rounded-md px-2.5 text-[13px] font-medium transition-colors',
+          'group flex min-h-9 pointer-coarse:min-h-11 items-center gap-2.5 rounded-md px-2.5 text-body font-medium transition-colors',
           isActive
             ? 'bg-active text-foreground'
             : 'text-muted-foreground hover:bg-muted hover:text-foreground',
@@ -115,10 +115,10 @@ function AccountMenu({ compact = false }: { compact?: boolean }) {
           {!compact ? (
             <>
               <span className="min-w-0 flex-1">
-                <span className="block truncate text-[12px] font-semibold text-foreground">
+                <span className="block truncate text-small font-semibold text-foreground">
                   {user.email}
                 </span>
-                <span className="block text-[11px] text-muted-foreground">
+                <span className="block text-meta text-muted-foreground">
                   {formatRole(user.role)}
                 </span>
               </span>
@@ -132,10 +132,10 @@ function AccountMenu({ compact = false }: { compact?: boolean }) {
       </DropdownMenuTrigger>
       <DropdownMenuContent side="top" align="start" className="w-[232px]">
         <DropdownMenuLabel className="font-normal">
-          <span className="block truncate text-[12px] font-medium text-foreground">
+          <span className="block truncate text-small font-medium text-foreground">
             {user.email}
           </span>
-          <span className="mt-0.5 block text-[11px] text-muted-foreground">
+          <span className="mt-0.5 block text-meta text-muted-foreground">
             {formatRole(user.role)}
           </span>
         </DropdownMenuLabel>
@@ -180,7 +180,7 @@ function DesktopSidebar() {
         <ByGrowLogo />
       </Link>
 
-      <div className="mt-7 mb-2 px-2.5 text-[11px] font-medium text-muted-foreground">
+      <div className="mt-7 mb-2 px-2.5 text-meta font-medium text-muted-foreground">
         Operación
       </div>
       <nav className="space-y-0.5" aria-label="Navegación principal">
@@ -218,7 +218,7 @@ function MobileNavigation({
           <ByGrowLogo />
         </SheetHeader>
         <div className="flex min-h-0 flex-1 flex-col px-3">
-          <p className="mb-2 px-2.5 text-[11px] font-medium text-muted-foreground">Operación</p>
+          <p className="mb-2 px-2.5 text-meta font-medium text-muted-foreground">Operación</p>
           <nav className="space-y-0.5" aria-label="Navegación principal">
             {navItems.map((item) =>
               item.adminOnly && user?.role !== 'admin' ? null : (
@@ -239,7 +239,7 @@ function MobileNavigation({
             />
           </nav>
           <div className="mt-auto border-t border-border/80 py-3">
-            <p className="mb-2 truncate px-2.5 text-[12px] text-muted-foreground">
+            <p className="mb-2 truncate px-2.5 text-small text-muted-foreground">
               {user?.email} · {formatRole(user?.role ?? 'asesor')}
             </p>
             <div className="px-1">
@@ -272,13 +272,13 @@ function TopBar({ onOpenMenu }: { onOpenMenu: () => void }) {
         </Button>
         <Link
           to="/inbox"
-          className="flex items-center gap-2 rounded-md px-1 py-1 text-primary lg:hidden"
+          className="flex items-center gap-2 rounded-md px-1 py-1 text-primary pointer-coarse:min-h-11 lg:hidden"
           aria-label="ByGrow Inbox"
         >
           <ByGrowMark className="h-6" />
           <ByGrowWordmark className="text-[18px]" />
         </Link>
-        <div className="hidden items-center gap-2 text-[12px] text-muted-foreground lg:flex">
+        <div className="hidden items-center gap-2 text-small text-muted-foreground lg:flex">
           <span className="inline-flex size-5 items-center justify-center rounded bg-sheet/70 text-primary">
             <InboxIcon className="size-3" strokeWidth={1.8} aria-hidden="true" />
           </span>
@@ -290,7 +290,7 @@ function TopBar({ onOpenMenu }: { onOpenMenu: () => void }) {
 
       <div className="flex items-center gap-1.5">
         <span
-          className="hidden items-center gap-1.5 px-2 text-[11px] text-muted-foreground sm:flex"
+          className="hidden items-center gap-1.5 px-2 text-meta text-muted-foreground sm:flex"
           title={formatDate(now)}
         >
           <span className="size-1.5 rounded-full bg-brote" aria-hidden="true" />
@@ -321,7 +321,7 @@ export function AppShell() {
     <div className="flex h-svh flex-col overflow-hidden bg-frame lg:flex-row">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-50 focus:rounded-md focus:bg-primary focus:px-3 focus:py-2 focus:text-[13px] focus:font-medium focus:text-primary-foreground"
+        className="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-50 focus:rounded-md focus:bg-primary focus:px-3 focus:py-2 focus:text-body focus:font-medium focus:text-primary-foreground"
       >
         Saltar al contenido
       </a>

@@ -78,11 +78,11 @@ export function LoginPage() {
             <span className="inline-flex items-center gap-2 text-primary">
               <ByGrowMark className="h-8" />
               <ByGrowWordmark className="text-[24px]" />
-              <span className="ml-1 border-l border-primary/20 pl-2 text-[12px] font-medium text-muted-foreground">
+              <span className="ml-1 border-l border-primary/20 pl-2 text-small font-medium text-muted-foreground">
                 Inbox
               </span>
             </span>
-            <span className="text-[12px] font-medium text-muted-foreground">Uso interno</span>
+            <span className="text-small font-medium text-muted-foreground">Uso interno</span>
           </div>
 
           <div className="max-w-[440px]">
@@ -97,10 +97,10 @@ export function LoginPage() {
           </div>
 
           <div className="flex items-end justify-between gap-8">
-            <p className="max-w-[250px] text-[13px] leading-5 text-muted-foreground">
+            <p className="max-w-[250px] text-body leading-5 text-muted-foreground">
               WhatsApp Business · Conversaciones y seguimiento
             </p>
-            <p className="text-right text-[13px] leading-5 text-muted-foreground">
+            <p className="text-right text-body leading-5 text-muted-foreground">
               Dosquebradas
               <br />
               Colombia
@@ -159,7 +159,7 @@ export function LoginPage() {
                   className="h-10"
                 />
                 {errors.email ? (
-                  <p id="login-email-error" className="text-[12px] text-destructive">
+                  <p id="login-email-error" className="text-small text-destructive">
                     {errors.email}
                   </p>
                 ) : null}
@@ -189,7 +189,7 @@ export function LoginPage() {
                   <button
                     type="button"
                     onClick={() => setShowPassword((current) => !current)}
-                    className="absolute top-1/2 right-1 flex size-8 -translate-y-1/2 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+                    className="absolute top-1/2 right-1 flex size-8 pointer-coarse:size-10 -translate-y-1/2 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
                     aria-label={showPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'}
                     aria-pressed={showPassword}
                   >
@@ -201,7 +201,7 @@ export function LoginPage() {
                   </button>
                 </div>
                 {errors.password ? (
-                  <p id="login-password-error" className="text-[12px] text-destructive">
+                  <p id="login-password-error" className="text-small text-destructive">
                     {errors.password}
                   </p>
                 ) : null}
@@ -211,7 +211,7 @@ export function LoginPage() {
                 {formError ? (
                   <div
                     role="alert"
-                    className="flex items-start gap-2 rounded-md bg-danger-soft px-3 py-2.5 text-[13px] leading-5 text-danger-ink"
+                    className="flex items-start gap-2 rounded-md bg-danger-soft px-3 py-2.5 text-body leading-5 text-danger-ink"
                   >
                     <CircleAlertIcon className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
                     <span>{formError}</span>
@@ -227,7 +227,7 @@ export function LoginPage() {
               </Button>
             </form>
 
-            <p className="mt-6 text-[13px] leading-5 text-muted-foreground">
+            <p className="mt-6 text-body leading-5 text-muted-foreground">
               Acceso exclusivo para el equipo de ByGrow. La sesión se conserva en este navegador
               mediante una cookie segura.
             </p>

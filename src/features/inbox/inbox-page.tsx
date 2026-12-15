@@ -44,12 +44,12 @@ function InboxTitleRow({
             Bandeja
           </h1>
           {!isLoading ? (
-            <span className="num rounded-full border border-border bg-muted px-2 py-0.5 text-[11px] font-medium text-muted-foreground">
+            <span className="num rounded-full border border-border bg-muted px-2 py-0.5 text-meta font-medium text-muted-foreground">
               {total}
             </span>
           ) : null}
         </div>
-        <p className="mt-1 truncate text-[12px] leading-4 text-muted-foreground">
+        <p className="mt-1 truncate text-small leading-4 text-muted-foreground">
           {isLoading
             ? 'Cargando conversaciones…'
             : `${waiting} por responder · ${closedWindows} con ventana cerrada`}
@@ -58,7 +58,7 @@ function InboxTitleRow({
 
       <div className="flex shrink-0 items-center gap-1.5">
         {updatedAt ? (
-          <span className="hidden text-[11px] text-muted-foreground sm:inline">
+          <span className="hidden text-meta text-muted-foreground sm:inline">
             Actualizado <span className="num">{formatTime(updatedAt)}</span>
           </span>
         ) : null}

@@ -39,7 +39,7 @@ export function BotMessagesEditor({
 
   return (
     <div className="space-y-5">
-      <p className="text-[12px] leading-5 text-muted-foreground">
+      <p className="text-small leading-5 text-muted-foreground">
         Cada mensaje vacío usa el texto por defecto del sistema. El texto por defecto aparece como
         referencia dentro de cada campo.
       </p>

@@ -39,7 +39,7 @@ function SheetContent({
       >
         {children}
         <DialogPrimitive.Close
-          className="absolute top-4 right-4 inline-flex size-8 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+          className="absolute top-4 right-4 pointer-coarse:top-2.5 pointer-coarse:right-2.5 inline-flex size-8 pointer-coarse:size-11 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
           aria-label="Cerrar"
         >
           <XIcon className="size-4" aria-hidden="true" />

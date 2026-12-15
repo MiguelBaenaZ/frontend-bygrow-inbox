@@ -111,7 +111,7 @@ export function CreateUserDialog({ open, onOpenChange }: CreateUserDialogProps) 
               disabled={createUser.isPending}
             />
             {errors.name ? (
-              <p id="new-user-name-error" className="text-[12px] text-destructive">
+              <p id="new-user-name-error" className="text-small text-destructive">
                 {errors.name}
               </p>
             ) : null}
@@ -135,7 +135,7 @@ export function CreateUserDialog({ open, onOpenChange }: CreateUserDialogProps) 
               disabled={createUser.isPending}
             />
             {errors.email ? (
-              <p id="new-user-email-error" className="text-[12px] text-destructive">
+              <p id="new-user-email-error" className="text-small text-destructive">
                 {errors.email}
               </p>
             ) : null}
@@ -159,7 +159,7 @@ export function CreateUserDialog({ open, onOpenChange }: CreateUserDialogProps) 
             />
             <p
               id="new-user-password-hint"
-              className={errors.password ? 'text-[12px] text-destructive' : 'text-[11px] text-muted-foreground'}
+              className={errors.password ? 'text-small text-destructive' : 'text-meta text-muted-foreground'}
             >
               {errors.password ?? 'Mínimo 12 caracteres.'}
             </p>
@@ -180,7 +180,7 @@ export function CreateUserDialog({ open, onOpenChange }: CreateUserDialogProps) 
                 <SelectItem value="admin">Administrador</SelectItem>
               </SelectContent>
             </Select>
-            <p className="text-[11px] text-muted-foreground">
+            <p className="text-meta text-muted-foreground">
               Los administradores también pueden gestionar el equipo y borrar conversaciones.
             </p>
           </div>
@@ -189,7 +189,7 @@ export function CreateUserDialog({ open, onOpenChange }: CreateUserDialogProps) 
             {formError ? (
               <div
                 role="alert"
-                className="flex items-start gap-2 rounded-md bg-danger-soft px-3 py-2.5 text-[13px] leading-5 text-danger-ink"
+                className="flex items-start gap-2 rounded-md bg-danger-soft px-3 py-2.5 text-body leading-5 text-danger-ink"
               >
                 <CircleAlertIcon className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
                 <span>{formError}</span>

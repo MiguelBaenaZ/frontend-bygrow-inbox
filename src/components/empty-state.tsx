@@ -35,7 +35,7 @@ export function EmptyState({
       ) : null}
       <p className="text-sm font-semibold text-foreground">{title}</p>
       {description ? (
-        <p className="mt-1 max-w-sm text-[13px] leading-5 text-muted-foreground">{description}</p>
+        <p className="mt-1 max-w-sm text-body leading-5 text-muted-foreground">{description}</p>
       ) : null}
       {action ? <div className="mt-4">{action}</div> : null}
     </div>

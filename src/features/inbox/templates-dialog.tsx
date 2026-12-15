@@ -213,7 +213,7 @@ export function TemplatesDialog({
                     value={search}
                     onChange={(event) => setSearch(event.target.value)}
                     placeholder="Buscar plantilla"
-                    className="h-8 pl-8 text-[13px]"
+                    className="h-8 pl-8 text-body"
                     autoComplete="off"
                   />
                 </div>
@@ -238,24 +238,24 @@ export function TemplatesDialog({
                         )}
                       >
                         <div className="flex items-start justify-between gap-2">
-                          <span className="truncate text-[13px] font-semibold text-foreground">
+                          <span className="truncate text-body font-semibold text-foreground">
                             {template.name}
                           </span>
                           {selected ? (
                             <CheckIcon className="mt-0.5 size-3.5 shrink-0 text-primary" aria-hidden="true" />
                           ) : null}
                         </div>
-                        <p className="mt-0.5 text-[11px] text-muted-foreground">
+                        <p className="mt-0.5 text-meta text-muted-foreground">
                           {formatTemplateSummary(template)}
                         </p>
-                        <p className="mt-1 line-clamp-2 text-[12px] leading-4 text-muted-foreground">
+                        <p className="mt-1 line-clamp-2 text-small leading-4 text-muted-foreground">
                           {template.preview || 'Sin vista previa del cuerpo.'}
                         </p>
                       </button>
                     )
                   })}
                   {filteredTemplates.length === 0 ? (
-                    <p className="px-2 py-8 text-center text-[12px] text-muted-foreground">
+                    <p className="px-2 py-8 text-center text-small text-muted-foreground">
                       No hay plantillas que coincidan con la búsqueda.
                     </p>
                   ) : null}
@@ -277,22 +277,22 @@ export function TemplatesDialog({
                       <h3 className="mt-2 font-display text-lg leading-tight font-semibold tracking-tight">
                         {selectedTemplate.name}
                       </h3>
-                      <p className="mt-1 text-[11px] text-muted-foreground">
+                      <p className="mt-1 text-meta text-muted-foreground">
                         {formatTemplateSummary(selectedTemplate)}
                       </p>
 
                       <div className="mt-3 rounded-md border border-border bg-sheet p-3">
-                        <p className="text-[11px] font-medium text-muted-foreground">
+                        <p className="text-meta font-medium text-muted-foreground">
                           Vista previa
                         </p>
-                        <p className="mt-1.5 text-[12px] leading-5 whitespace-pre-wrap text-foreground">
+                        <p className="mt-1.5 text-small leading-5 whitespace-pre-wrap text-foreground">
                           {selectedTemplate.preview || 'Plantilla sin texto de vista previa.'}
                         </p>
                       </div>
 
                       {selectedTemplate.params > 0 ? (
                         <div className="mt-4 space-y-2.5">
-                          <p className="text-[12px] font-medium text-foreground">
+                          <p className="text-small font-medium text-foreground">
                             Variables de la plantilla
                           </p>
                           {params.map((value, index) => (
@@ -313,32 +313,32 @@ export function TemplatesDialog({
                                   if (formError) setFormError(null)
                                 }}
                                 placeholder="Escribe el valor"
-                                className="h-8 text-[13px]"
+                                className="h-8 text-body"
                                 disabled={sendTemplate.isPending}
                               />
                             </div>
                           ))}
                         </div>
                       ) : (
-                        <p className="mt-4 text-[12px] text-muted-foreground">
+                        <p className="mt-4 text-small text-muted-foreground">
                           Esta plantilla no tiene variables.
                         </p>
                       )}
 
                       {meta.optOut ? (
-                        <p className="mt-3 rounded-md bg-danger-soft px-2.5 py-2 text-[11px] leading-4 text-danger-ink">
+                        <p className="mt-3 rounded-md bg-danger-soft px-2.5 py-2 text-meta leading-4 text-danger-ink">
                           El contacto pidió no recibir mensajes. No se puede enviar ninguna
                           plantilla.
                         </p>
                       ) : optInLikelyRequired ? (
-                        <p className="mt-3 rounded-md bg-warning-soft px-2.5 py-2 text-[11px] leading-4 text-warning-ink">
+                        <p className="mt-3 rounded-md bg-warning-soft px-2.5 py-2 text-meta leading-4 text-warning-ink">
                           Para esta plantilla puede hacer falta un opt-in explícito. Si el envío
                           falla, regístralo en el detalle del contacto.
                         </p>
                       ) : null}
 
                       {formError ? (
-                        <p role="alert" className="mt-2 text-[12px] text-destructive">
+                        <p role="alert" className="mt-2 text-small text-destructive">
                           {formError}
                         </p>
                       ) : null}

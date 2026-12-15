@@ -59,19 +59,19 @@ function ChatRow({ chat, selected, now }: { chat: ChatSummary; selected: boolean
         <div className="flex items-baseline gap-2">
           <p
             className={cn(
-              'min-w-0 flex-1 truncate text-[13px] text-foreground',
+              'min-w-0 flex-1 truncate text-body text-foreground',
               selected || needsReply ? 'font-semibold' : 'font-medium',
             )}
           >
             {name}
           </p>
-          <span className="shrink-0 text-[11px] text-muted-foreground" title={formatDateTime(time)}>
+          <span className="shrink-0 text-meta text-muted-foreground" title={formatDateTime(time)}>
             {formatInboxStamp(time, now)}
           </span>
         </div>
 
         <div className="mt-0.5 flex items-center gap-1.5">
-          <p className="min-w-0 flex-1 truncate text-[12px] leading-4 text-muted-foreground">
+          <p className="min-w-0 flex-1 truncate text-small leading-4 text-muted-foreground">
             {lastMessagePreview(chat)}
           </p>
           {needsReply ? (
@@ -84,7 +84,7 @@ function ChatRow({ chat, selected, now }: { chat: ChatSummary; selected: boolean
         </div>
 
         {summary ? (
-          <p className="mt-1 line-clamp-2 text-[11px] leading-4 text-muted-foreground/90">
+          <p className="mt-1 line-clamp-2 text-meta leading-4 text-muted-foreground/90">
             <span className="sr-only">Resumen: </span>
             {summary}
           </p>
@@ -166,14 +166,14 @@ export function ChatListPane({
             value={search}
             onChange={(event) => setSearch(event.target.value)}
             placeholder="Nombre, teléfono o mensaje"
-            className="h-8 pr-8 pl-8 text-[13px]"
+            className="h-8 pr-8 pl-8 text-body"
             autoComplete="off"
           />
           {search ? (
             <button
               type="button"
               onClick={() => setSearch('')}
-              className="absolute top-1/2 right-1 flex size-6 -translate-y-1/2 items-center justify-center rounded text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+              className="absolute top-1/2 right-1 flex size-6 pointer-coarse:size-9 -translate-y-1/2 items-center justify-center rounded text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
               aria-label="Limpiar búsqueda"
             >
               <XIcon className="size-3.5" aria-hidden="true" />
@@ -189,7 +189,7 @@ export function ChatListPane({
               onClick={() => setFilter(item.value)}
               aria-pressed={filter === item.value}
               className={cn(
-                'inline-flex h-6 shrink-0 items-center rounded-full border px-2.5 text-[11px] font-medium whitespace-nowrap transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none',
+                'inline-flex h-6 pointer-coarse:h-9 pointer-coarse:px-3.5 shrink-0 items-center rounded-full border px-2.5 text-meta font-medium whitespace-nowrap transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none',
                 filter === item.value
                   ? 'border-primary bg-primary text-primary-foreground'
                   : 'border-border bg-sheet text-muted-foreground hover:border-control hover:text-foreground',

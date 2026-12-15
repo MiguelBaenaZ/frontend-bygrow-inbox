@@ -64,11 +64,11 @@ export function SummaryPanel({ chatId, summary, now }: SummaryPanelProps) {
   return (
     <section className="border-b border-border px-4 py-4" aria-labelledby={`${regionId}-title`}>
       <div className="min-w-0">
-        <h3 id={`${regionId}-title`} className="text-[13px] font-semibold text-foreground">
+        <h3 id={`${regionId}-title`} className="text-body font-semibold text-foreground">
           Resumen
         </h3>
         {hasSummary ? (
-          <p className="mt-0.5 text-[11px] leading-4 text-muted-foreground">
+          <p className="mt-0.5 text-meta leading-4 text-muted-foreground">
             {updatedAt ? (
               <span title={formatDateTime(updatedAt)}>
                 Actualizado {formatRelative(updatedAt, now)}
@@ -86,7 +86,7 @@ export function SummaryPanel({ chatId, summary, now }: SummaryPanelProps) {
             id={textId}
             data-testid="summary-text"
             className={cn(
-              'mt-2 break-words text-[12px] leading-5 whitespace-pre-wrap text-foreground',
+              'mt-2 break-words text-small leading-5 whitespace-pre-wrap text-foreground',
               isLong && !expanded && 'max-h-36 overflow-hidden',
             )}
           >
@@ -97,7 +97,7 @@ export function SummaryPanel({ chatId, summary, now }: SummaryPanelProps) {
               type="button"
               variant="link"
               size="xs"
-              className="mt-1 h-auto px-0 py-0.5 text-[11px]"
+              className="mt-1 h-auto px-0 py-0.5 text-meta"
               aria-expanded={expanded}
               aria-controls={textId}
               onClick={() => setExpanded((value) => !value)}
@@ -112,7 +112,7 @@ export function SummaryPanel({ chatId, summary, now }: SummaryPanelProps) {
           ) : null}
         </>
       ) : (
-        <p className="mt-2 text-[12px] leading-5 text-muted-foreground">
+        <p className="mt-2 text-small leading-5 text-muted-foreground">
           Aún no hay resumen: se genera después de unos mensajes.
         </p>
       )}
@@ -138,7 +138,7 @@ export function SummaryPanel({ chatId, summary, now }: SummaryPanelProps) {
       {rebuildError ? (
         <div
           role="alert"
-          className="mt-2 flex items-start gap-2 rounded-md bg-danger-soft px-2.5 py-2 text-[11px] leading-4 text-danger-ink"
+          className="mt-2 flex items-start gap-2 rounded-md bg-danger-soft px-2.5 py-2 text-meta leading-4 text-danger-ink"
         >
           <CircleAlertIcon className="mt-0.5 size-3.5 shrink-0" aria-hidden="true" />
           <span>{rebuildError}</span>

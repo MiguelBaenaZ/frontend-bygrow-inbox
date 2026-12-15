@@ -79,7 +79,7 @@ export function ByGrowLogo({
       <ByGrowMark className={markClassName} />
       <ByGrowWordmark className={cn('text-[22px]', wordmarkClassName)} />
       {showInbox ? (
-        <span className="ml-0.5 flex items-center gap-1.5 text-[11px] font-semibold text-muted-foreground">
+        <span className="ml-0.5 flex items-center gap-1.5 text-meta font-semibold text-muted-foreground">
           <span aria-hidden="true" className="h-3 w-px bg-border" />
           Inbox
         </span>

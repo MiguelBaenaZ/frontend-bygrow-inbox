@@ -104,7 +104,7 @@ export function Composer({
   return (
     <div className="shrink-0 border-t border-border bg-sheet px-3 py-3 sm:px-4">
       {meta.optOut && canReply ? (
-        <p className="mb-2 flex items-start gap-1.5 text-[11px] leading-4 text-warning-ink">
+        <p className="mb-2 flex items-start gap-1.5 text-meta leading-4 text-warning-ink">
           <ShieldOffIcon className="mt-0.5 size-3.5 shrink-0" aria-hidden="true" />
           El contacto había pedido no recibir mensajes y volvió a escribir. Puedes responder a
           este mensaje, pero no iniciar envíos proactivos.
@@ -140,7 +140,7 @@ export function Composer({
           !canReply && 'sm:flex-row',
         )}
       >
-        <div className="flex min-w-0 items-center gap-1.5 text-[11px] text-muted-foreground">
+        <div className="flex min-w-0 items-center gap-1.5 text-meta text-muted-foreground">
           {canReply && meta.expiresAt ? (
             <>
               <ClockIcon className="size-3 shrink-0" aria-hidden="true" />
@@ -204,7 +204,7 @@ export function Composer({
       </div>
 
       {canReply ? (
-        <p className="mt-1.5 hidden text-right text-[11px] text-muted-foreground sm:block">
+        <p className="mt-1.5 hidden text-right text-meta text-muted-foreground sm:block">
           Enter para enviar · Shift + Enter para una línea nueva
         </p>
       ) : null}

@@ -1,5 +1,11 @@
 import { clsx, type ClassValue } from 'clsx'
-import { twMerge } from 'tailwind-merge'
+import { extendTailwindMerge } from 'tailwind-merge'
+
+// Sin registrarlos, tailwind-merge toma `text-meta` por un color y lo descarta
+// al combinarlo con `text-muted-foreground`.
+const twMerge = extendTailwindMerge({
+  extend: { theme: { text: ['meta', 'small', 'body', 'title'] } },
+})
 
 export function cn(...inputs: ClassValue[]): string {
   return twMerge(clsx(inputs))

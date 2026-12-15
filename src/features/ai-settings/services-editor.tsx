@@ -44,19 +44,19 @@ export function ServicesEditor({ services, limits, errors, onChange }: ServicesE
   return (
     <div className="space-y-3">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <p className="max-w-[440px] text-[12px] leading-5 text-muted-foreground">
+        <p className="max-w-[440px] text-small leading-5 text-muted-foreground">
           El asistente usará solo esta información para precios y condiciones.
         </p>
-        <span className="num text-[11px] text-muted-foreground">
+        <span className="num text-meta text-muted-foreground">
           {services.length} / {limits.maxServices} servicios
         </span>
       </div>
 
-      {errors.services ? <p className="text-[12px] text-destructive">{errors.services}</p> : null}
+      {errors.services ? <p className="text-small text-destructive">{errors.services}</p> : null}
 
       {services.length === 0 ? (
         <div className="rounded-lg border border-dashed border-border px-4 py-5 text-center">
-          <p className="text-[13px] text-muted-foreground">
+          <p className="text-body text-muted-foreground">
             Aún no hay servicios. Agrega el primero para que el asistente pueda cotizarlo.
           </p>
         </div>
@@ -70,7 +70,7 @@ export function ServicesEditor({ services, limits, errors, onChange }: ServicesE
                   <legend className="sr-only">Servicio {index + 1}</legend>
 
                   <div className="mb-3 flex items-center justify-between gap-2">
-                    <p className="text-[13px] font-medium text-foreground">Servicio {index + 1}</p>
+                    <p className="text-body font-medium text-foreground">Servicio {index + 1}</p>
                     <div className="flex items-center gap-0.5">
                       <Button
                         type="button"
@@ -187,7 +187,7 @@ export function ServicesEditor({ services, limits, errors, onChange }: ServicesE
           Agregar servicio
         </Button>
         {atLimit ? (
-          <p className="text-[11px] text-muted-foreground">
+          <p className="text-meta text-muted-foreground">
             Llegaste al máximo de {limits.maxServices} servicios.
           </p>
         ) : null}

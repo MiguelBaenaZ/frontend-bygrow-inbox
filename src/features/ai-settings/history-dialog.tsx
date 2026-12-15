@@ -141,19 +141,19 @@ export function HistoryDialog({
                     >
                       <div className="min-w-0">
                         <div className="flex flex-wrap items-center gap-2">
-                          <span className="text-[13px] font-semibold text-foreground">
+                          <span className="text-body font-semibold text-foreground">
                             Versión {entry.version}
                           </span>
                           {isCurrent ? <Badge variant="open">Actual</Badge> : null}
                         </div>
                         <p
-                          className="mt-0.5 text-[12px] text-muted-foreground"
+                          className="mt-0.5 text-small text-muted-foreground"
                           title={formatDateTime(entry.updatedAt)}
                         >
                           {formatDateTime(entry.updatedAt)} ·{' '}
                           <span className="num">{formatRelative(entry.updatedAt)}</span>
                         </p>
-                        <p className="truncate text-[12px] text-muted-foreground">
+                        <p className="truncate text-small text-muted-foreground">
                           Por {entry.email}
                         </p>
                       </div>

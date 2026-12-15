@@ -12,7 +12,7 @@ export function NotFoundPage() {
   return (
     <main className="flex min-h-svh flex-col items-center justify-center bg-background px-6 text-center">
       <ByGrowLogo />
-      <p className="mt-12 text-[12px] font-medium text-muted-foreground">Error 404</p>
+      <p className="mt-12 text-small font-medium text-muted-foreground">Error 404</p>
       <h1 className="mt-2 font-display text-[32px] leading-[1.05] font-semibold tracking-[-0.045em]">
         Esta página no existe
       </h1>

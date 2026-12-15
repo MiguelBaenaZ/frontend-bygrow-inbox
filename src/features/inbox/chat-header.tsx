@@ -98,14 +98,14 @@ export function ChatHeader({
 
           <div className="min-w-0 flex-1">
             <div className="flex min-w-0 items-center gap-2">
-              <h2 className="truncate text-[14px] leading-5 font-semibold text-foreground">
+              <h2 className="truncate text-title leading-5 font-semibold text-foreground">
                 {name}
               </h2>
               <Badge variant={status === 'humano' ? 'human' : 'bot'} className="hidden sm:inline-flex">
                 {formatConversationStatus(status)}
               </Badge>
             </div>
-            <p className="truncate text-[11px] leading-4 text-muted-foreground">
+            <p className="truncate text-meta leading-4 text-muted-foreground">
               {chat?.phone ? formatPhone(chat.phone) : chat ? contactHandle(chat) : chatId}
               {chat?.username && chat.phone ? ` · @${chat.username}` : ''}
             </p>
@@ -116,7 +116,7 @@ export function ChatHeader({
               <TooltipTrigger asChild>
                 <span
                   className={cn(
-                    'hidden h-7 items-center gap-1.5 rounded-full border px-2.5 text-[11px] font-medium lg:inline-flex',
+                    'hidden h-7 items-center gap-1.5 rounded-full border px-2.5 text-meta font-medium lg:inline-flex',
                     windowOpen
                       ? progress < 20
                         ? 'border-warning/30 bg-warning-soft text-warning-ink'

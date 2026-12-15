@@ -23,9 +23,9 @@ interface UserAvatarProps {
 }
 
 const sizeClasses = {
-  sm: 'size-7 text-[11px]',
-  md: 'size-9 text-[11px]',
-  lg: 'size-11 text-[13px]',
+  sm: 'size-7 text-meta',
+  md: 'size-9 text-meta',
+  lg: 'size-11 text-body',
 } as const
 
 export function UserAvatar({ name, email, size = 'md', className }: UserAvatarProps) {

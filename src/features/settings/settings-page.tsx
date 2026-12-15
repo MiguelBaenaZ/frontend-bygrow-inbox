@@ -51,7 +51,7 @@ function SettingsRow({
     >
       <div>
         <h2 className="text-[15px] font-semibold text-foreground">{title}</h2>
-        <p className="mt-1 max-w-[300px] text-[13px] leading-5 text-muted-foreground">
+        <p className="mt-1 max-w-[300px] text-body leading-5 text-muted-foreground">
           {description}
         </p>
       </div>
@@ -128,7 +128,7 @@ export function SettingsPage() {
           <h1 className="font-display text-[23px] leading-none font-semibold tracking-[-0.04em]">
             Ajustes
           </h1>
-          <p className="mt-1 text-[12px] text-muted-foreground">
+          <p className="mt-1 text-small text-muted-foreground">
             Tu cuenta, la seguridad de la sesión y la apariencia de la bandeja.
           </p>
         </div>
@@ -147,12 +147,12 @@ export function SettingsPage() {
                 size="lg"
               />
               <div className="min-w-0 flex-1">
-                <p className="truncate text-[14px] font-semibold text-foreground">
+                <p className="truncate text-title font-semibold text-foreground">
                   {user?.email}
                 </p>
                 <div className="mt-1 flex items-center gap-2">
                   <Badge variant="neutral">{formatRole(user?.role ?? 'asesor')}</Badge>
-                  <span className="text-[12px] text-muted-foreground">Sesión activa</span>
+                  <span className="text-small text-muted-foreground">Sesión activa</span>
                 </div>
               </div>
             </div>
@@ -186,7 +186,7 @@ export function SettingsPage() {
                     className="bg-sheet"
                   />
                   {errors.current ? (
-                    <p id="current-password-error" className="text-[12px] text-destructive">
+                    <p id="current-password-error" className="text-small text-destructive">
                       {errors.current}
                     </p>
                   ) : null}
@@ -214,8 +214,8 @@ export function SettingsPage() {
                       id="new-password-hint"
                       className={
                         errors.next
-                          ? 'text-[12px] text-destructive'
-                          : 'text-[12px] text-muted-foreground'
+                          ? 'text-small text-destructive'
+                          : 'text-small text-muted-foreground'
                       }
                     >
                       {errors.next ?? 'Mínimo 12 caracteres.'}
@@ -249,7 +249,7 @@ export function SettingsPage() {
                     {errors.confirmation ? (
                       <p
                         id="new-password-confirmation-error"
-                        className="text-[12px] text-destructive"
+                        className="text-small text-destructive"
                       >
                         {errors.confirmation}
                       </p>
@@ -261,7 +261,7 @@ export function SettingsPage() {
                   {formError ? (
                     <div
                       role="alert"
-                      className="flex items-start gap-2 rounded-md bg-danger-soft px-3 py-2.5 text-[13px] leading-5 text-danger-ink"
+                      className="flex items-start gap-2 rounded-md bg-danger-soft px-3 py-2.5 text-body leading-5 text-danger-ink"
                     >
                       <CircleAlertIcon className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
                       <span>{formError}</span>
@@ -301,8 +301,8 @@ export function SettingsPage() {
                   <SunIcon className="size-4" aria-hidden="true" />
                 </span>
                 <span>
-                  <span className="block text-[13px] font-medium">Claro</span>
-                  <span className="block text-[12px] text-muted-foreground">Hueso y salvia</span>
+                  <span className="block text-body font-medium">Claro</span>
+                  <span className="block text-small text-muted-foreground">Hueso y salvia</span>
                 </span>
               </button>
               <button
@@ -320,8 +320,8 @@ export function SettingsPage() {
                   <MoonIcon className="size-4" aria-hidden="true" />
                 </span>
                 <span>
-                  <span className="block text-[13px] font-medium">Oscuro</span>
-                  <span className="block text-[12px] text-muted-foreground">Void y brote</span>
+                  <span className="block text-body font-medium">Oscuro</span>
+                  <span className="block text-small text-muted-foreground">Void y brote</span>
                 </span>
               </button>
             </div>
@@ -337,7 +337,7 @@ export function SettingsPage() {
                   <span className="flex size-9 items-center justify-center rounded-md bg-secondary text-primary">
                     <UsersIcon className="size-4" aria-hidden="true" />
                   </span>
-                  <p className="text-[13px] text-muted-foreground">
+                  <p className="text-body text-muted-foreground">
                     Solo los administradores pueden gestionar esta sección.
                   </p>
                 </div>
@@ -357,7 +357,7 @@ export function SettingsPage() {
             last
           >
             <div className="flex flex-col gap-3 rounded-xl bg-raised p-4 sm:flex-row sm:items-center sm:justify-between">
-              <p className="max-w-[440px] text-[13px] leading-5 text-muted-foreground">
+              <p className="max-w-[440px] text-body leading-5 text-muted-foreground">
                 Cierra la bandeja en este navegador. Necesitarás tu correo y contraseña para
                 volver a entrar.
               </p>

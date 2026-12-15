@@ -59,7 +59,7 @@ export function PromptPreviewDialog({
 
         {isPending ? (
           <div
-            className="flex min-h-[220px] flex-col items-center justify-center gap-2 rounded-lg border border-border bg-raised/60 text-[13px] text-muted-foreground"
+            className="flex min-h-[220px] flex-col items-center justify-center gap-2 rounded-lg border border-border bg-raised/60 text-body text-muted-foreground"
             aria-live="polite"
             aria-busy="true"
           >
@@ -85,7 +85,7 @@ export function PromptPreviewDialog({
               readOnly
               value={prompt}
               aria-label="Prompt resultante"
-              className="max-h-[52svh] min-h-[260px] resize-y font-mono text-[12px] leading-5"
+              className="max-h-[52svh] min-h-[260px] resize-y font-mono text-small leading-5"
               spellCheck={false}
             />
             <DialogFooter>
@@ -101,7 +101,7 @@ export function PromptPreviewDialog({
         ) : null}
 
         {!isPending && !errorInfo && prompt === null ? (
-          <p className="text-[13px] text-muted-foreground">No hay contenido para previsualizar.</p>
+          <p className="text-body text-muted-foreground">No hay contenido para previsualizar.</p>
         ) : null}
       </DialogContent>
     </Dialog>

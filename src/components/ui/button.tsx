@@ -19,7 +19,7 @@ const buttonVariants = cva(
       },
       size: {
         default: 'h-9 px-3.5',
-        sm: 'h-8 gap-1.5 px-3 text-[13px]',
+        sm: 'h-8 gap-1.5 px-3 text-body',
         xs: 'h-7 gap-1 px-2 text-xs',
         lg: 'h-10 px-5',
         icon: 'size-9',
@@ -45,7 +45,13 @@ function Button({ className, variant, size, asChild = false, ...props }: ButtonP
   return (
     <Component
       data-slot="button"
-      className={cn(buttonVariants({ variant, size, className }))}
+      data-size={size ?? 'default'}
+      className={cn(
+        buttonVariants({ variant, size, className }),
+        // Los botones mínimos crecen solo en área táctil, no en tamaño visible.
+        size === 'icon-xs' &&
+          "pointer-coarse:relative pointer-coarse:after:absolute pointer-coarse:after:-inset-2 pointer-coarse:after:content-['']",
+      )}
       {...props}
     />
   )

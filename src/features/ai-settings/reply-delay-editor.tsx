@@ -89,7 +89,7 @@ function SecondsInput({
           aria-describedby={describedBy}
           className="pr-20"
         />
-        <span className="pointer-events-none absolute inset-y-0 right-3 flex items-center text-[12px] text-muted-foreground">
+        <span className="pointer-events-none absolute inset-y-0 right-3 flex items-center text-small text-muted-foreground">
           segundos
         </span>
       </div>
@@ -146,7 +146,7 @@ export function ReplyDelayEditor({ value, error, onChange }: ReplyDelayEditorPro
         />
       </div>
 
-      <p id={helpId} className="text-[12px] leading-5 text-muted-foreground">
+      <p id={helpId} className="text-small leading-5 text-muted-foreground">
         El asistente espera un tiempo al azar entre estos valores antes de responder, para que no
         sea instantáneo. Mientras espera, el cliente ve «escribiendo…». Usa 0 y 0 para responder de
         inmediato.
@@ -156,7 +156,7 @@ export function ReplyDelayEditor({ value, error, onChange }: ReplyDelayEditorPro
         id={previewId}
         role="status"
         aria-label="Vista previa del tiempo de respuesta"
-        className="rounded-md border border-border bg-sheet px-3 py-2 text-[12px] leading-5 text-muted-foreground"
+        className="rounded-md border border-border bg-sheet px-3 py-2 text-small leading-5 text-muted-foreground"
       >
         Responderá entre{' '}
         <span className="num font-medium text-foreground">{formatSeconds(value.minSeconds)}</span> y{' '}
@@ -186,7 +186,7 @@ export function ReplyDelayEditor({ value, error, onChange }: ReplyDelayEditorPro
       </div>
 
       {error ? (
-        <p id={errorId} className="text-[12px] leading-4 text-destructive">
+        <p id={errorId} className="text-small leading-4 text-destructive">
           {error}
         </p>
       ) : null}

@@ -47,7 +47,7 @@ function MediaContent({ message }: { message: ThreadMessage }) {
 
   if (!source) {
     return (
-      <p className="text-[13px] leading-5 whitespace-pre-wrap text-muted-foreground">
+      <p className="text-body leading-5 whitespace-pre-wrap text-muted-foreground">
         {message.body || formatMessageKind(message.kind)}
       </p>
     )
@@ -60,7 +60,7 @@ function MediaContent({ message }: { message: ThreadMessage }) {
           href={source}
           target="_blank"
           rel="noreferrer"
-          className="inline-flex items-center gap-1.5 rounded-md border border-border bg-sheet px-2.5 py-2 text-[12px] font-medium text-primary hover:underline"
+          className="inline-flex items-center gap-1.5 rounded-md border border-border bg-sheet px-2.5 py-2 text-small font-medium text-primary hover:underline"
         >
           <DownloadIcon className="size-3.5" aria-hidden="true" />
           Abrir imagen
@@ -101,7 +101,7 @@ function MediaContent({ message }: { message: ThreadMessage }) {
       href={source}
       target="_blank"
       rel="noreferrer"
-      className="flex items-center gap-2.5 rounded-lg border border-border bg-sheet px-3 py-2.5 text-[12px] font-medium text-foreground transition-colors hover:border-primary/40"
+      className="flex items-center gap-2.5 rounded-lg border border-border bg-sheet px-3 py-2.5 text-small font-medium text-foreground transition-colors hover:border-primary/40"
     >
       <span className="flex size-7 items-center justify-center rounded-md bg-muted text-muted-foreground">
         {isVideo ? (
@@ -114,7 +114,7 @@ function MediaContent({ message }: { message: ThreadMessage }) {
         <span className="block">
           {isVideo ? 'Abrir video' : 'Abrir documento'}
         </span>
-        <span className="block text-[11px] font-normal text-muted-foreground">
+        <span className="block text-meta font-normal text-muted-foreground">
           Archivo de WhatsApp
         </span>
       </span>
@@ -130,7 +130,7 @@ function MessageBody({ message }: { message: ThreadMessage }) {
   if (!text) return null
 
   return (
-    <p className="mt-1 text-[13px] leading-5 break-words whitespace-pre-wrap">{text}</p>
+    <p className="mt-1 text-body leading-5 break-words whitespace-pre-wrap">{text}</p>
   )
 }
 
@@ -159,12 +159,12 @@ export function MessageBubble({ message, isAdmin, onRequestDelete }: MessageBubb
         {isMedia ? <MediaContent message={message} /> : null}
         <MessageBody message={message} />
         {!isMedia && !message.body.trim() ? (
-          <p className="text-[12px] text-muted-foreground">{formatMessageKind(message.kind)}</p>
+          <p className="text-small text-muted-foreground">{formatMessageKind(message.kind)}</p>
         ) : null}
 
         <div
           className={cn(
-            'mt-1 flex items-center gap-1.5 text-[11px] leading-none text-muted-foreground',
+            'mt-1 flex items-center gap-1.5 text-meta leading-none text-muted-foreground',
             outgoing ? 'justify-end' : 'justify-start',
           )}
         >

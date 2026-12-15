@@ -6,6 +6,12 @@
   --font-sans: 'Figtree Variable', ui-sans-serif, system-ui, sans-serif;
   --font-display: 'Syne Variable', ui-sans-serif, system-ui, sans-serif;
 
+  /* Nombres registrados también en src/lib/utils.ts para tailwind-merge. */
+  --text-meta: var(--fs-meta);
+  --text-small: var(--fs-small);
+  --text-body: var(--fs-body);
+  --text-title: var(--fs-title);
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-frame: var(--frame);
@@ -92,6 +98,10 @@
   --avatar: #e3edda;
   --avatar-foreground: #1f5a45;
   --radius: 0.625rem;
+  --fs-meta: 11px;
+  --fs-small: 12px;
+  --fs-body: 13px;
+  --fs-title: 14px;
   --shadow-float: 0 18px 50px rgba(7, 17, 12, 0.13), 0 2px 8px rgba(7, 17, 12, 0.06);
   color-scheme: light;
 }
@@ -225,6 +235,27 @@
   textarea,
   select {
     font-size: 16px;
+  }
+
+  /* Escala de texto para pantallas táctiles (ver --text-* en @theme). */
+  :root {
+    --fs-meta: 12px;
+    --fs-small: 13px;
+    --fs-body: 15px;
+    --fs-title: 16px;
+  }
+
+  /* Área táctil de 44px en controles. min-* gana a las alturas fijas. */
+  [data-slot='button']:not([data-size='icon-xs']),
+  [data-slot='select-trigger'],
+  [data-slot='dropdown-menu-item'],
+  [data-slot='select-item'],
+  input:not([type='checkbox'], [type='radio'], [type='range']) {
+    min-height: 44px;
+  }
+
+  [data-slot='button'][data-size^='icon']:not([data-size='icon-xs']) {
+    min-width: 44px;
   }
 }
 

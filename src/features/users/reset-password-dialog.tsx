@@ -100,7 +100,7 @@ export function ResetPasswordDialog({
             <p
               id="reset-password-hint"
               className={
-                errors.password ? 'text-[12px] text-destructive' : 'text-[11px] text-muted-foreground'
+                errors.password ? 'text-small text-destructive' : 'text-meta text-muted-foreground'
               }
             >
               {errors.password ?? 'Mínimo 12 caracteres.'}
@@ -126,7 +126,7 @@ export function ResetPasswordDialog({
             {errors.confirmation ? (
               <p
                 id="reset-password-confirmation-error"
-                className="text-[12px] text-destructive"
+                className="text-small text-destructive"
               >
                 {errors.confirmation}
               </p>
@@ -137,7 +137,7 @@ export function ResetPasswordDialog({
             {formError ? (
               <div
                 role="alert"
-                className="flex items-start gap-2 rounded-md bg-danger-soft px-3 py-2.5 text-[13px] leading-5 text-danger-ink"
+                className="flex items-start gap-2 rounded-md bg-danger-soft px-3 py-2.5 text-body leading-5 text-danger-ink"
               >
                 <CircleAlertIcon className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
                 <span>{formError}</span>

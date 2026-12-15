@@ -51,27 +51,27 @@ function RolesReference({ className }: { className?: string }) {
   return (
     <aside className={className}>
       <div className="px-5 py-5">
-        <h2 className="text-[13px] font-semibold text-foreground">Roles y accesos</h2>
-        <p className="mt-1 text-[13px] leading-5 text-muted-foreground">
+        <h2 className="text-body font-semibold text-foreground">Roles y accesos</h2>
+        <p className="mt-1 text-body leading-5 text-muted-foreground">
           Cada cuenta entra con su propio correo. Los permisos se aplican en el servidor, no solo
           en la interfaz.
         </p>
         <div className="mt-5 space-y-4">
           <div>
-            <p className="text-[13px] font-medium text-foreground">Administrador</p>
-            <p className="mt-1 text-[13px] leading-5 text-muted-foreground">
+            <p className="text-body font-medium text-foreground">Administrador</p>
+            <p className="mt-1 text-body leading-5 text-muted-foreground">
               Gestiona cuentas, borra conversaciones y ejecuta la retención y la limpieza de media.
             </p>
           </div>
           <div>
-            <p className="text-[13px] font-medium text-foreground">Asesor</p>
-            <p className="mt-1 text-[13px] leading-5 text-muted-foreground">
+            <p className="text-body font-medium text-foreground">Asesor</p>
+            <p className="mt-1 text-body leading-5 text-muted-foreground">
               Responde, pausa el bot, cambia la etapa del lead y registra consentimiento. No
               gestiona cuentas ni borra información.
             </p>
           </div>
         </div>
-        <p className="mt-5 border-t border-border pt-4 text-[13px] leading-5 text-muted-foreground">
+        <p className="mt-5 border-t border-border pt-4 text-body leading-5 text-muted-foreground">
           Solo un administrador puede restablecer contraseñas. El sistema impide que la instancia
           se quede sin un administrador activo.
         </p>
@@ -107,11 +107,11 @@ function UsersToolbar({
           value={search}
           onChange={(event) => onSearch(event.target.value)}
           placeholder="Buscar por nombre o correo"
-          className="h-8 pl-8 text-[13px]"
+          className="h-8 pl-8 text-body"
           autoComplete="off"
         />
       </div>
-      <p className="num text-[12px] text-muted-foreground">
+      <p className="num text-small text-muted-foreground">
         {total} {total === 1 ? 'cuenta' : 'cuentas'}
       </p>
     </div>
@@ -203,7 +203,7 @@ export function UsersPage() {
           <h1 className="font-display text-[23px] leading-none font-semibold tracking-[-0.04em]">
             Equipo
           </h1>
-          <p className="mt-1 text-[12px] text-muted-foreground">
+          <p className="mt-1 text-small text-muted-foreground">
             {usersQuery.isLoading
               ? 'Cargando cuentas…'
               : `${activeUsers} activas de ${users.length} cuentas`}
@@ -288,21 +288,21 @@ export function UsersPage() {
                                 size="md"
                               />
                               <div className="min-w-0">
-                                <p className="truncate text-[14px] font-medium text-foreground">
+                                <p className="truncate text-title font-medium text-foreground">
                                   {displayName(user)}
                                   {isSelf ? (
-                                    <span className="ml-1.5 text-[11px] font-normal text-muted-foreground">
+                                    <span className="ml-1.5 text-meta font-normal text-muted-foreground">
                                       (tú)
                                     </span>
                                   ) : null}
                                 </p>
-                                <p className="truncate text-[13px] text-muted-foreground">
+                                <p className="truncate text-body text-muted-foreground">
                                   {secondaryIdentity(user)}
                                 </p>
                               </div>
                             </div>
                           </TableCell>
-                          <TableCell className="text-[13px] text-foreground">
+                          <TableCell className="text-body text-foreground">
                             {formatRole(user.role)}
                           </TableCell>
                           <TableCell>
@@ -310,7 +310,7 @@ export function UsersPage() {
                               {user.active ? 'Activo' : 'Inactivo'}
                             </Badge>
                           </TableCell>
-                          <TableCell className="num text-[13px] whitespace-nowrap text-muted-foreground">
+                          <TableCell className="num text-body whitespace-nowrap text-muted-foreground">
                             {formatDate(user.createdAt)}
                           </TableCell>
                           <TableCell className="pr-3 text-right">
@@ -341,18 +341,18 @@ export function UsersPage() {
                           className="mt-0.5"
                         />
                         <div className="min-w-0 flex-1">
-                          <p className="truncate text-[14px] font-medium">
+                          <p className="truncate text-title font-medium">
                             {displayName(user)}
                             {isSelf ? (
-                              <span className="ml-1.5 text-[11px] font-normal text-muted-foreground">
+                              <span className="ml-1.5 text-meta font-normal text-muted-foreground">
                                 (tú)
                               </span>
                             ) : null}
                           </p>
-                          <p className="truncate text-[13px] text-muted-foreground">
+                          <p className="truncate text-body text-muted-foreground">
                             {secondaryIdentity(user)}
                           </p>
-                          <p className="mt-1 text-[12px] text-muted-foreground">
+                          <p className="mt-1 text-small text-muted-foreground">
                             {formatRole(user.role)} ·{' '}
                             <span className={user.active ? 'text-foreground' : ''}>
                               {user.active ? 'Activo' : 'Inactivo'}

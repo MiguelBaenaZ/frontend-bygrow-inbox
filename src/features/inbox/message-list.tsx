@@ -212,7 +212,7 @@ export function MessageList({
             {groups.map((group) => (
               <div key={group.key} className="mb-1">
                 <div className="mb-3 flex justify-center">
-                  <span className="rounded-full bg-sheet/80 px-2.5 py-1 text-[11px] font-medium text-muted-foreground">
+                  <span className="rounded-full bg-sheet/80 px-2.5 py-1 text-meta font-medium text-muted-foreground">
                     {formatDayDivider(group.messages[0]?.created_at ?? now, now)}
                   </span>
                 </div>

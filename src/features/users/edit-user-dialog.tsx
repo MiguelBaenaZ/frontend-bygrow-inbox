@@ -90,7 +90,7 @@ export function EditUserDialog({ user, open, onOpenChange }: EditUserDialogProps
             <div className="space-y-2">
               <Label htmlFor="edit-user-email">Correo</Label>
               <Input id="edit-user-email" value={user.email} readOnly disabled />
-              <p className="text-[11px] text-muted-foreground">
+              <p className="text-meta text-muted-foreground">
                 El correo de acceso no se puede cambiar desde el panel.
               </p>
             </div>
@@ -111,7 +111,7 @@ export function EditUserDialog({ user, open, onOpenChange }: EditUserDialogProps
                 disabled={updateUser.isPending}
               />
               {nameError ? (
-                <p id="edit-user-name-error" className="text-[12px] text-destructive">
+                <p id="edit-user-name-error" className="text-small text-destructive">
                   {nameError}
                 </p>
               ) : null}
@@ -133,7 +133,7 @@ export function EditUserDialog({ user, open, onOpenChange }: EditUserDialogProps
                 </SelectContent>
               </Select>
               {isSelf ? (
-                <p className="text-[11px] text-muted-foreground">
+                <p className="text-meta text-muted-foreground">
                   No puedes cambiar tu propio rol de administrador.
                 </p>
               ) : null}
@@ -141,10 +141,10 @@ export function EditUserDialog({ user, open, onOpenChange }: EditUserDialogProps
 
             <div className="flex items-start justify-between gap-4 rounded-lg border border-border p-3">
               <div>
-                <Label htmlFor="edit-user-active" className="text-[13px]">
+                <Label htmlFor="edit-user-active" className="text-body">
                   Cuenta activa
                 </Label>
-                <p className="mt-1 text-[11px] leading-4 text-muted-foreground">
+                <p className="mt-1 text-meta leading-4 text-muted-foreground">
                   {active
                     ? 'La persona puede iniciar sesión y usar la bandeja.'
                     : 'La persona no podrá iniciar sesión hasta que la actives de nuevo.'}
@@ -159,7 +159,7 @@ export function EditUserDialog({ user, open, onOpenChange }: EditUserDialogProps
               />
             </div>
             {isSelf ? (
-              <p className="text-[11px] text-muted-foreground">
+              <p className="text-meta text-muted-foreground">
                 No puedes desactivar tu propia cuenta ni quitarte el rol de administrador.
               </p>
             ) : null}
@@ -168,7 +168,7 @@ export function EditUserDialog({ user, open, onOpenChange }: EditUserDialogProps
               {formError ? (
                 <div
                   role="alert"
-                  className="flex items-start gap-2 rounded-md bg-danger-soft px-3 py-2.5 text-[13px] leading-5 text-danger-ink"
+                  className="flex items-start gap-2 rounded-md bg-danger-soft px-3 py-2.5 text-body leading-5 text-danger-ink"
                 >
                   <CircleAlertIcon className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
                   <span>{formError}</span>

@@ -77,7 +77,7 @@ function FieldShell({
         <span
           id={countId}
           className={cn(
-            'num text-[11px] leading-4 whitespace-nowrap',
+            'num text-meta leading-4 whitespace-nowrap',
             overLimit ? 'font-medium text-destructive' : 'text-muted-foreground',
           )}
         >
@@ -86,7 +86,7 @@ function FieldShell({
       </div>
       {children({ 'aria-invalid': Boolean(error), 'aria-describedby': describedBy })}
       {error ? (
-        <p id={errorId} className="text-[11px] leading-3 text-destructive">
+        <p id={errorId} className="text-meta leading-3 text-destructive">
           {error}
         </p>
       ) : null}
@@ -180,7 +180,7 @@ export function ProfileForm({ chatId, profile, onCancel, onSaved }: ProfileFormP
                     onChange={(event) => updateText(field.key, event.target.value)}
                     placeholder={field.placeholder}
                     rows={2}
-                    className="min-h-16 text-[13px]"
+                    className="min-h-16 text-body"
                     disabled={save.isPending}
                     {...aria}
                   />
@@ -210,8 +210,8 @@ export function ProfileForm({ chatId, profile, onCancel, onSaved }: ProfileFormP
         return (
           <div key={field.key} className="space-y-2 rounded-lg border border-border/70 p-2.5">
             <div className="flex items-baseline justify-between gap-2">
-              <h4 className="text-[12px] font-medium text-foreground">{field.label}</h4>
-              <span className="num text-[11px] text-muted-foreground">
+              <h4 className="text-small font-medium text-foreground">{field.label}</h4>
+              <span className="num text-meta text-muted-foreground">
                 {items.length} / {field.max}
               </span>
             </div>
@@ -223,7 +223,7 @@ export function ProfileForm({ chatId, profile, onCancel, onSaved }: ProfileFormP
                   const itemLabel = `${field.singular.charAt(0).toLocaleUpperCase('es-CO')}${field.singular.slice(1)} ${index + 1}`
                   return (
                     <li key={index} className="flex items-start gap-1.5">
-                      <span className="num mt-2 w-3 shrink-0 text-right text-[11px] text-muted-foreground">
+                      <span className="num mt-2 w-3 shrink-0 text-right text-meta text-muted-foreground">
                         {index + 1}.
                       </span>
                       <div className="min-w-0 flex-1">
@@ -245,7 +245,7 @@ export function ProfileForm({ chatId, profile, onCancel, onSaved }: ProfileFormP
                                 }
                                 placeholder={field.placeholder}
                                 rows={2}
-                                className="min-h-14 text-[13px]"
+                                className="min-h-14 text-body"
                                 disabled={save.isPending}
                                 {...aria}
                               />
@@ -281,13 +281,13 @@ export function ProfileForm({ chatId, profile, onCancel, onSaved }: ProfileFormP
                 })}
               </ol>
             ) : (
-              <p className="text-[11px] leading-4 text-muted-foreground">
+              <p className="text-meta leading-4 text-muted-foreground">
                 Sin {field.plural} registrados.
               </p>
             )}
 
             {listError ? (
-              <p className="text-[11px] leading-3 text-destructive">{listError}</p>
+              <p className="text-meta leading-3 text-destructive">{listError}</p>
             ) : null}
 
             <div className="flex flex-wrap items-center gap-2">
@@ -302,7 +302,7 @@ export function ProfileForm({ chatId, profile, onCancel, onSaved }: ProfileFormP
                 Agregar {field.singular}
               </Button>
               {atLimit ? (
-                <p className="text-[11px] text-muted-foreground">
+                <p className="text-meta text-muted-foreground">
                   Máximo {field.max} {field.plural}.
                 </p>
               ) : null}
@@ -315,7 +315,7 @@ export function ProfileForm({ chatId, profile, onCancel, onSaved }: ProfileFormP
         {formError ? (
           <div
             role="alert"
-            className="flex items-start gap-2 rounded-md bg-danger-soft px-3 py-2.5 text-[12px] leading-5 text-danger-ink"
+            className="flex items-start gap-2 rounded-md bg-danger-soft px-3 py-2.5 text-small leading-5 text-danger-ink"
           >
             <CircleAlertIcon className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
             <div className="min-w-0">
@@ -333,7 +333,7 @@ export function ProfileForm({ chatId, profile, onCancel, onSaved }: ProfileFormP
       </div>
 
       {!validation.valid ? (
-        <p className="text-[11px] leading-4 text-destructive">
+        <p className="text-meta leading-4 text-destructive">
           Revisa los campos marcados antes de guardar.
         </p>
       ) : null}
