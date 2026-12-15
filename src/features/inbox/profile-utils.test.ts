@@ -17,6 +17,11 @@ function profile(overrides: Partial<ChatProfile> = {}): ChatProfile {
     channels: 'Instagram',
     city: 'Bogotá',
     email: 'yane@bygrow.com',
+    role: '',
+    website: '',
+    budget: '',
+    timeline: '',
+    phones: [],
     pains: ['Sin presencia digital'],
     interests: ['WhatsApp'],
     notes: ['Llamar por la tarde'],
@@ -58,6 +63,17 @@ describe('profile-utils', () => {
         pains: ['  Sin presencia digital  '],
       }),
     ).toEqual({})
+  })
+
+  it('rechaza un teléfono que no es un número', () => {
+    const result = validateProfileDraft(
+      profile({ phones: ['+57 300 123 4567', 'llámame luego', '123'] }),
+    )
+
+    expect(result.valid).toBe(false)
+    expect(result.fieldErrors['phones.0']).toBeUndefined()
+    expect(result.fieldErrors['phones.1']).toBe('Escribe solo el número (7 a 15 dígitos).')
+    expect(result.fieldErrors['phones.2']).toBe('Escribe solo el número (7 a 15 dígitos).')
   })
 
   it('valida los límites de caracteres y de ítems', () => {

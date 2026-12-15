@@ -59,6 +59,11 @@ export interface ChatProfile {
   channels: string
   city: string
   email: string
+  role: string
+  website: string
+  budget: string
+  timeline: string
+  phones: string[]
   pains: string[]
   interests: string[]
   notes: string[]

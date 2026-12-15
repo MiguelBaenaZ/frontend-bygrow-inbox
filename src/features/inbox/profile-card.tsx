@@ -57,7 +57,13 @@ function ProfileReadView({ profile }: { profile: ChatProfile }) {
                   variant={field.key === 'notes' ? 'outline' : 'neutral'}
                   className="max-w-full shrink text-left leading-4 break-words whitespace-normal"
                 >
-                  {item}
+                  {field.key === 'phones' ? (
+                    <a href={`tel:${item.replace(/[^\d+]/g, '')}`} className="hover:underline">
+                      {item}
+                    </a>
+                  ) : (
+                    item
+                  )}
                 </Badge>
               </li>
             ))}

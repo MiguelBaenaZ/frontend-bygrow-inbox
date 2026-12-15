@@ -12,6 +12,7 @@ import {
   normalizeProfile,
   profileListFields,
   profileTextFields,
+  PROFILE_PHONE_TEXT_MAX,
   PROFILE_TEXT_MAX,
   validateProfileDraft,
   type ProfileListKey,
@@ -230,7 +231,7 @@ export function ProfileForm({ chatId, profile, onCancel, onSaved }: ProfileFormP
                           id={id}
                           label={itemLabel}
                           value={item}
-                          max={PROFILE_TEXT_MAX}
+                          max={field.key === 'phones' ? PROFILE_PHONE_TEXT_MAX : PROFILE_TEXT_MAX}
                           error={validation.fieldErrors[`${field.key}.${index}`]}
                           hideLabel
                         >
@@ -251,6 +252,7 @@ export function ProfileForm({ chatId, profile, onCancel, onSaved }: ProfileFormP
                             ) : (
                               <Input
                                 id={id}
+                                type={field.key === 'phones' ? 'tel' : 'text'}
                                 value={item}
                                 onChange={(event) =>
                                   updateItem(field.key, index, event.target.value)

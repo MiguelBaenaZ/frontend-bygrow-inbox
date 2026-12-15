@@ -4,20 +4,26 @@ export const PROFILE_TEXT_MAX = 200
 export const PROFILE_PAINS_MAX = 10
 export const PROFILE_INTERESTS_MAX = 10
 export const PROFILE_NOTES_MAX = 15
+export const PROFILE_PHONES_MAX = 5
+export const PROFILE_PHONE_TEXT_MAX = 30
 
 export const profileTextFields = [
   { key: 'name', label: 'Nombre', placeholder: 'Nombre del cliente' },
+  { key: 'role', label: 'Cargo o rol', placeholder: 'Ej. gerente, dueño' },
   { key: 'company', label: 'Empresa', placeholder: 'Nombre de la empresa' },
   { key: 'business', label: 'A qué se dedica', placeholder: 'Actividad o negocio' },
   { key: 'customers', label: 'A quién le vende', placeholder: 'Perfil de sus clientes' },
   { key: 'channels', label: 'Cómo consigue clientes', placeholder: 'Canales y estrategias' },
+  { key: 'website', label: 'Sitio web o redes', placeholder: 'Página o usuario en redes' },
+  { key: 'budget', label: 'Presupuesto', placeholder: 'Lo que dijo que puede invertir' },
+  { key: 'timeline', label: 'Plazo', placeholder: 'Para cuándo lo necesita' },
   { key: 'city', label: 'Ciudad', placeholder: 'Ciudad o región' },
   { key: 'email', label: 'Correo', placeholder: 'correo@ejemplo.com' },
 ] as const
 
 export type ProfileTextField = (typeof profileTextFields)[number]['key']
 
-export type ProfileListKey = 'pains' | 'interests' | 'notes'
+export type ProfileListKey = 'phones' | 'pains' | 'interests' | 'notes'
 
 export const profileListFields: Array<{
   key: ProfileListKey
@@ -28,6 +34,15 @@ export const profileListFields: Array<{
   placeholder: string
   multiline: boolean
 }> = [
+  {
+    key: 'phones',
+    label: 'Teléfonos de contacto',
+    singular: 'teléfono',
+    plural: 'teléfonos',
+    max: PROFILE_PHONES_MAX,
+    placeholder: 'Ej. +57 300 123 4567',
+    multiline: false,
+  },
   {
     key: 'pains',
     label: 'Problemas',
@@ -66,6 +81,11 @@ export function createEmptyProfile(): ChatProfile {
     channels: '',
     city: '',
     email: '',
+    role: '',
+    website: '',
+    budget: '',
+    timeline: '',
+    phones: [],
     pains: [],
     interests: [],
     notes: [],
@@ -91,6 +111,11 @@ export function normalizeProfile(profile: ChatProfile): ChatProfile {
     channels: text(profile.channels),
     city: text(profile.city),
     email: text(profile.email),
+    role: text(profile.role),
+    website: text(profile.website),
+    budget: text(profile.budget),
+    timeline: text(profile.timeline),
+    phones: list(profile.phones),
     pains: list(profile.pains),
     interests: list(profile.interests),
     notes: list(profile.notes),
@@ -130,6 +155,12 @@ export interface ProfileValidationResult {
   valid: boolean
 }
 
+/** Misma regla que el servidor, que descarta en silencio lo que no parezca un número. */
+function isPhone(value: string): boolean {
+  const digits = value.replace(/\D/g, '')
+  return /^\+?[\d\s().-]+$/.test(value) && digits.length >= 7 && digits.length <= 15
+}
+
 export function validateProfileDraft(draft: ChatProfile): ProfileValidationResult {
   const fieldErrors: Record<string, string> = {}
   const normalized = normalizeProfile(draft)
@@ -144,7 +175,12 @@ export function validateProfileDraft(draft: ChatProfile): ProfileValidationResul
     const items = draft[field.key]
 
     items.forEach((item, index) => {
-      if (text(item).length > PROFILE_TEXT_MAX) {
+      const value = text(item)
+      if (field.key === 'phones') {
+        if (value && (value.length > PROFILE_PHONE_TEXT_MAX || !isPhone(value))) {
+          fieldErrors[`${field.key}.${index}`] = 'Escribe solo el número (7 a 15 dígitos).'
+        }
+      } else if (value.length > PROFILE_TEXT_MAX) {
         fieldErrors[`${field.key}.${index}`] = `Máximo ${PROFILE_TEXT_MAX} caracteres.`
       }
     })

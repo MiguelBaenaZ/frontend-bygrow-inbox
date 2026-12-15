@@ -20,6 +20,11 @@ function profile(overrides: Partial<ChatProfile> = {}): ChatProfile {
     channels: 'Instagram y referidos',
     city: 'Bogotá',
     email: 'yane@bygrow.com',
+    role: '',
+    website: '',
+    budget: '',
+    timeline: '',
+    phones: [],
     pains: ['No tiene presencia digital'],
     interests: ['Automatización de WhatsApp'],
     notes: ['Prefiere contacto por la tarde'],
@@ -100,6 +105,36 @@ describe('ProfileCard', () => {
       expect(toast.success).toHaveBeenCalledWith('Datos del cliente actualizados'),
     )
     expect(screen.queryByRole('button', { name: 'Guardar cambios' })).not.toBeInTheDocument()
+  })
+
+  it('permite añadir un teléfono de contacto y envía solo eso', async () => {
+    const base = profile()
+    const fetchMock = installFetch(async () =>
+      jsonResponse({ ok: true, profile: { ...base, phones: ['300 123 4567'] } }),
+    )
+
+    renderCard(base)
+    const browser = userEvent.setup()
+
+    await browser.click(screen.getByRole('button', { name: 'Editar' }))
+    await browser.click(screen.getByRole('button', { name: 'Agregar teléfono' }))
+    await browser.type(screen.getByLabelText('Teléfono 1'), '300 123 4567')
+    await browser.click(screen.getByRole('button', { name: 'Guardar cambios' }))
+
+    await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(1))
+    const body = JSON.parse(String((fetchMock.mock.calls[0]![1] as RequestInit).body))
+    expect(body).toEqual({ phones: ['300 123 4567'] })
+  })
+
+  it('muestra los teléfonos como enlaces para llamar y los campos comerciales', () => {
+    renderCard(profile({ role: 'Gerente', budget: '3 millones', phones: ['+57 300 123 4567'] }))
+
+    expect(screen.getByRole('link', { name: '+57 300 123 4567' })).toHaveAttribute(
+      'href',
+      'tel:+573001234567',
+    )
+    expect(screen.getByText('Cargo o rol')).toBeInTheDocument()
+    expect(screen.getByText('3 millones')).toBeInTheDocument()
   })
 
   it('oculta en lectura los campos vacíos y las listas sin elementos', () => {
