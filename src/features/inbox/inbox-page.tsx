@@ -105,7 +105,7 @@ export function InboxPage() {
 
   const chats = chatsQuery.data
   const chat = useMemo(() => chats?.find((item) => item.user_id === chatId), [chatId, chats])
-  const summary = useMemo(() => summarizeChats(chats ?? []), [chats])
+  const summary = useMemo(() => summarizeChats(chats ?? [], now), [chats, now])
   const isAdmin = user?.role === 'admin'
   const detail = chatQuery.data
 

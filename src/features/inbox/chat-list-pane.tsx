@@ -14,6 +14,7 @@ import {
   contactInitialSeed,
   contactName,
   filterChats,
+  isChatWindowOpen,
   lastMessagePreview,
   summaryPreview,
   type ChatFilter,
@@ -96,7 +97,7 @@ function ChatRow({ chat, selected, now }: { chat: ChatSummary; selected: boolean
               {formatConversationStatus(chat.status)}
             </Badge>
           ) : null}
-          {!chat.window_open ? <Badge variant="warning">Ventana cerrada</Badge> : null}
+          {!isChatWindowOpen(chat, now) ? <Badge variant="warning">Ventana cerrada</Badge> : null}
           {chat.opt_out ? <Badge variant="danger">Opt-out</Badge> : null}
         </div>
       </div>
@@ -139,8 +140,8 @@ export function ChatListPane({
   const forbidden = isForbiddenError(error)
 
   const filteredChats = useMemo(
-    () => (chats ? filterChats(chats, filter, search) : []),
-    [chats, filter, search],
+    () => (chats ? filterChats(chats, filter, search, now) : []),
+    [chats, filter, search, now],
   )
 
   const hasChats = Boolean(chats?.length)

@@ -73,17 +73,28 @@ export function summaryNeedsToggle(summary: string, maxLength = 240): boolean {
   return text.length > maxLength || text.split('\n').length > 6
 }
 
+const WINDOW_MS = 24 * 3_600_000
+
+/**
+ * Ventana de servicio de 24 h de Meta, calculada aquí con la hora del último mensaje del cliente:
+ * el servidor la calculó al responder y ya no se vuelve a consultar cada pocos segundos.
+ */
+export function isChatWindowOpen(chat: ChatSummary, now: number): boolean {
+  return chat.last_inbound_at !== null && now - Number(chat.last_inbound_at) < WINDOW_MS
+}
+
 export function filterChats(
   chats: ChatSummary[],
   filter: ChatFilter,
   search: string,
+  now: number = Date.now(),
 ): ChatSummary[] {
   const term = normalizeSearch(search)
   return sortChats(chats).filter((chat) => {
     if (filter === 'bot' && chat.status !== 'bot') return false
     if (filter === 'humano' && chat.status !== 'humano') return false
-    if (filter === 'open' && !chat.window_open) return false
-    if (filter === 'closed' && chat.window_open) return false
+    if (filter === 'open' && !isChatWindowOpen(chat, now)) return false
+    if (filter === 'closed' && isChatWindowOpen(chat, now)) return false
     if (filter === 'optout' && !chat.opt_out) return false
     if (!term) return true
     return [chat.name, chat.phone, chat.username, chat.last_body, chat.user_id]
@@ -99,11 +110,11 @@ export interface InboxSummary {
   optedOut: number
 }
 
-export function summarizeChats(chats: ChatSummary[]): InboxSummary {
+export function summarizeChats(chats: ChatSummary[], now: number = Date.now()): InboxSummary {
   return {
     total: chats.length,
     waiting: chats.filter((chat) => chat.last_dir === 'in').length,
-    closedWindows: chats.filter((chat) => !chat.window_open).length,
+    closedWindows: chats.filter((chat) => !isChatWindowOpen(chat, now)).length,
     optedOut: chats.filter((chat) => chat.opt_out).length,
   }
 }
