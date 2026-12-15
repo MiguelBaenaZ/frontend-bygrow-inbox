@@ -25,6 +25,7 @@ import {
 } from '@/components/ui/dropdown-menu'
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@/components/ui/sheet'
 import { useAuth } from '@/features/auth/auth-context'
+import { LiveUpdatesProvider } from '@/features/live/live-updates-provider'
 import { useTheme } from '@/features/theme/theme-context'
 import { useNow } from '@/hooks/use-now'
 import { cn } from '@/lib/utils'
@@ -180,9 +181,7 @@ function DesktopSidebar() {
         <ByGrowLogo />
       </Link>
 
-      <div className="mt-7 mb-2 px-2.5 text-meta font-medium text-muted-foreground">
-        Operación
-      </div>
+      <div className="mt-7 mb-2 px-2.5 text-meta font-medium text-muted-foreground">Operación</div>
       <nav className="space-y-0.5" aria-label="Navegación principal">
         {navItems.map((item) =>
           item.adminOnly && user?.role !== 'admin' ? null : (
@@ -335,7 +334,9 @@ export function AppShell() {
           className="min-h-0 flex-1 px-0 pb-0 outline-none lg:pr-2 lg:pb-2"
         >
           <div className="h-full min-h-0 overflow-hidden border-border bg-sheet lg:rounded-2xl lg:border">
-            <Outlet />
+            <LiveUpdatesProvider>
+              <Outlet />
+            </LiveUpdatesProvider>
           </div>
         </main>
       </div>

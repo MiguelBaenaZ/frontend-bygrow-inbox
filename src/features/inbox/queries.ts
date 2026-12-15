@@ -1,5 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
 
+import { useLiveConnected } from '@/features/live/live-updates-context'
 import { chatsApi, inboxApi } from '@/lib/api'
 import { queryKeys } from '@/lib/query-keys'
 import type { ChatDetailResponse, ChatSummary, TemplateInfo } from '@/types/api'
@@ -9,23 +10,30 @@ function visiblePollingInterval(milliseconds: number) {
 }
 
 export function useChatsQuery() {
+  const live = useLiveConnected()
   return useQuery<ChatSummary[]>({
     queryKey: queryKeys.chats,
     queryFn: async () => {
       const response = await chatsApi.list()
       return response.chats
     },
-    refetchInterval: visiblePollingInterval(15_000),
+    // Con el canal de avisos conectado no se sondea ni se recarga al volver a la ventana.
+    refetchInterval: live ? false : visiblePollingInterval(15_000),
+    refetchOnWindowFocus: false,
+    refetchOnReconnect: false,
     staleTime: 5_000,
   })
 }
 
 export function useChatQuery(chatId: string | undefined) {
+  const live = useLiveConnected()
   return useQuery<ChatDetailResponse>({
     queryKey: queryKeys.chat(chatId ?? ''),
     queryFn: () => chatsApi.get(chatId ?? ''),
     enabled: Boolean(chatId),
-    refetchInterval: visiblePollingInterval(8_000),
+    refetchInterval: live ? false : visiblePollingInterval(8_000),
+    refetchOnWindowFocus: false,
+    refetchOnReconnect: false,
     staleTime: 3_000,
   })
 }
