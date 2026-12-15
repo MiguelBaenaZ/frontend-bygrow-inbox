@@ -161,6 +161,25 @@ describe('avisos en tiempo real', () => {
     expect(calls('/api/chats')).toBeGreaterThan(before)
   })
 
+  it('un proxy que entrega la versión pero retiene los latidos no engaña al panel: sigue sondeando', async () => {
+    const { getByTestId } = renderLive()
+    await advance(0)
+    await emit('version', 'a:1')
+    await advance(61_000)
+    expect(FakeEventSource.instances.length).toBe(2)
+
+    // La conexión nueva vuelve a entregar la primera versión, pero ningún latido.
+    await emit('version', 'a:1')
+    expect(getByTestId('connected').textContent).toBe('false')
+    const before = calls('/api/chats')
+    await advance(16_000)
+    expect(calls('/api/chats')).toBeGreaterThan(before)
+
+    // Cuando por fin llega un latido, el canal se da por sano y se deja de sondear.
+    await emit('ping', '1')
+    expect(getByTestId('connected').textContent).toBe('true')
+  })
+
   it('con la conexión rechazada no reintenta antes de 60 s', async () => {
     renderLive()
     await advance(0)

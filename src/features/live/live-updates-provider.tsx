@@ -26,6 +26,8 @@ export function LiveUpdatesProvider({ children }: { children: ReactNode }) {
     let silence: ReturnType<typeof setTimeout> | undefined
     let retry: ReturnType<typeof setTimeout> | undefined
     let lastVersion: string | null = null
+    /** Tras un silencio, un proxy puede entregar la primera versión y retener el resto: solo un latido prueba que fluye. */
+    let degraded = false
 
     function stop() {
       clearTimeout(silence)
@@ -38,6 +40,7 @@ export function LiveUpdatesProvider({ children }: { children: ReactNode }) {
     function armSilence() {
       clearTimeout(silence)
       silence = setTimeout(() => {
+        degraded = true
         stop()
         connect()
       }, SILENCE_MS)
@@ -50,7 +53,7 @@ export function LiveUpdatesProvider({ children }: { children: ReactNode }) {
       armSilence()
 
       current.addEventListener('version', (event) => {
-        setConnected(true)
+        if (!degraded) setConnected(true)
         armSilence()
         const version = (event as MessageEvent<string>).data
         if (version === lastVersion) return
@@ -58,7 +61,11 @@ export function LiveUpdatesProvider({ children }: { children: ReactNode }) {
         void queryClient.invalidateQueries({ queryKey: queryKeys.chats })
         void queryClient.invalidateQueries({ queryKey: ['chat'] })
       })
-      current.addEventListener('ping', armSilence)
+      current.addEventListener('ping', () => {
+        degraded = false
+        setConnected(true)
+        armSilence()
+      })
       current.onerror = () => {
         setConnected(false)
         // El navegador reintenta solo salvo que se rinda (p. ej. 401): entonces esperar antes de volver.
