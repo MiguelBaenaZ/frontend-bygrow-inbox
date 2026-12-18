@@ -10,6 +10,7 @@ import { Toaster } from '@/components/ui/sonner'
 import { TooltipProvider } from '@/components/ui/tooltip'
 import { AuthProvider } from '@/features/auth/auth-provider'
 import { ThemeProvider } from '@/features/theme/theme-provider'
+import { registerServiceWorker } from '@/features/push/push-client'
 import '@/index.css'
 
 const queryClient = new QueryClient({
@@ -45,6 +46,9 @@ const router = createBrowserRouter([
     ),
   },
 ])
+
+// Solo en producción: en desarrollo el service worker estorba al recargar.
+if (import.meta.env.PROD) void registerServiceWorker()
 
 const rootElement = document.getElementById('root')
 if (!rootElement) throw new Error('No se encontró el elemento root')

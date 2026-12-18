@@ -18,6 +18,7 @@ import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Label } from '@/components/ui/label'
 import { useAuth } from '@/features/auth/auth-context'
+import { PushSettings } from '@/features/push/push-settings'
 import { useTheme } from '@/features/theme/theme-context'
 import { useDocumentTitle } from '@/hooks/use-document-title'
 import { ApiError, authApi } from '@/lib/api'
@@ -279,6 +280,13 @@ export function SettingsPage() {
                 </div>
               </div>
             </form>
+          </SettingsRow>
+
+          <SettingsRow
+            title="Avisos"
+            description="Recibe una notificación en el computador o el celular, aunque no tengas el panel abierto."
+          >
+            <PushSettings />
           </SettingsRow>
 
           <SettingsRow

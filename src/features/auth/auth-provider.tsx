@@ -3,6 +3,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } fro
 import { useNavigate } from 'react-router-dom'
 import { toast } from 'sonner'
 
+import { releasePushOnThisDevice } from '@/features/push/push-client'
 import { UNAUTHORIZED_EVENT, authApi } from '@/lib/api'
 import { queryKeys } from '@/lib/query-keys'
 import { AuthContext, type AuthContextValue } from '@/features/auth/auth-context'
@@ -53,6 +54,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   )
 
   const logout = useCallback(async (): Promise<void> => {
+    // Con la sesión aún válida, este dispositivo deja de recibir avisos de la cuenta.
+    await releasePushOnThisDevice()
     try {
       await authApi.logout()
     } finally {

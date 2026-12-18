@@ -300,3 +300,26 @@ export function conversationStatusFrom(
 ): ConversationStatus {
   return status === 'humano' ? 'humano' : 'bot'
 }
+
+export interface PushKeyResponse {
+  enabled: boolean
+  publicKey: string
+}
+
+export const pushApi = {
+  key(): Promise<PushKeyResponse> {
+    return request<PushKeyResponse>('/api/push/key')
+  },
+
+  subscribe(subscription: PushSubscriptionJSON): Promise<{ ok: boolean }> {
+    return request<{ ok: boolean }>('/api/push/subscribe', jsonBody(subscription))
+  },
+
+  unsubscribe(endpoint: string): Promise<{ ok: boolean }> {
+    return request<{ ok: boolean }>('/api/push/unsubscribe', jsonBody({ endpoint }))
+  },
+
+  test(): Promise<{ ok: boolean; sent: number }> {
+    return request<{ ok: boolean; sent: number }>('/api/push/test', { method: 'POST' })
+  },
+}
