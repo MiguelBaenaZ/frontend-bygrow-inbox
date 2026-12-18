@@ -53,3 +53,16 @@ export function readPushEnvironment(): PushEnvironment {
       (nav as (Navigator & { standalone?: boolean }) | undefined)?.standalone === true,
   }
 }
+
+/**
+ * Texto del error al activar o probar los avisos. Los fallos del navegador (permiso, servicio de
+ * push de Google/Apple) llegan como excepciones sin mensaje útil: se muestra su nombre para poder
+ * diagnosticarlos en vez de un genérico.
+ */
+export function describePushError(error: unknown, fallback: string): string {
+  const { name, message } = (error ?? {}) as { name?: unknown; message?: unknown }
+  if (typeof name !== 'string' || name === 'Error') return fallback
+  // Los errores de la API ya traen un mensaje pensado para la persona.
+  if (name === 'ApiError') return typeof message === 'string' && message ? message : fallback
+  return `${fallback} (${name}${typeof message === 'string' && message ? `: ${message}` : ''})`
+}

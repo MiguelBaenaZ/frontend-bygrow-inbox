@@ -1,6 +1,11 @@
 import { describe, expect, it } from 'vitest'
 
-import { detectPushSupport, urlBase64ToUint8Array, type PushEnvironment } from './push-utils'
+import {
+  describePushError,
+  detectPushSupport,
+  urlBase64ToUint8Array,
+  type PushEnvironment,
+} from './push-utils'
 
 const desktop: PushEnvironment = {
   hasServiceWorker: true,
@@ -45,5 +50,12 @@ describe('avisos push', () => {
     expect(detectPushSupport({ ...desktop, hasPushManager: false })).toBe('unsupported')
     expect(detectPushSupport({ ...desktop, hasServiceWorker: false })).toBe('unsupported')
     expect(detectPushSupport({ ...desktop, hasNotification: false })).toBe('unsupported')
+  })
+  it('muestra el nombre del error del navegador para poder diagnosticarlo', () => {
+    const abort = new DOMException('Registration failed - push service error', 'AbortError')
+    expect(describePushError(abort, 'No se pudo')).toBe(
+      'No se pudo (AbortError: Registration failed - push service error)',
+    )
+    expect(describePushError('algo', 'No se pudo')).toBe('No se pudo')
   })
 })

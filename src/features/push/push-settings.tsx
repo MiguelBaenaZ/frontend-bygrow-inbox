@@ -5,6 +5,7 @@ import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { getErrorMessage } from '@/lib/errors'
 
+import { describePushError } from './push-utils'
 import { usePush, type PushState } from './use-push'
 
 const MESSAGES: Record<Exclude<PushState, 'loading' | 'on' | 'off'>, string> = {
@@ -25,7 +26,8 @@ export function PushSettings() {
     try {
       await action()
     } catch (error) {
-      toast.error(getErrorMessage(error, failure))
+      console.error('[avisos]', error)
+      toast.error(describePushError(error, getErrorMessage(error, failure)))
     }
   }
 
