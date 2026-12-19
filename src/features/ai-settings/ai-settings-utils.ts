@@ -5,6 +5,8 @@ import type {
   AiSettingsLimits,
   AiSettingsMessages,
   AiSettingsReplyDelay,
+  BusinessSchedule,
+  DaySchedule,
 } from '@/types/api'
 
 export type AiSettingsFieldErrors = Record<string, string>
@@ -13,6 +15,7 @@ export type AiSettingsMessageKey = keyof AiSettingsMessages
 
 export const AI_SETTINGS_MESSAGE_KEYS: AiSettingsMessageKey[] = [
   'handoff',
+  'handoffClosed',
   'technicalError',
   'audioFailed',
   'unsupported',
@@ -39,6 +42,32 @@ function optionalNumber(value: unknown): number | null {
   return Number.isFinite(parsed) ? parsed : null
 }
 
+const TIME_PATTERN = /^([01]\d|2[0-3]):[0-5]\d$/
+
+/** Lunes a viernes 8:00–18:00, apagado: solo es el punto de partida del editor. */
+export function createDefaultSchedule(): BusinessSchedule {
+  return {
+    enabled: false,
+    days: Array.from({ length: 7 }, (_, index) => ({ open: index < 5, from: '08:00', to: '18:00' })),
+  }
+}
+
+export function normalizeSchedule(schedule: Partial<BusinessSchedule> | undefined | null): BusinessSchedule {
+  const base = createDefaultSchedule()
+  const days = base.days.map((fallback, index): DaySchedule => {
+    const day = Array.isArray(schedule?.days) ? schedule.days[index] : undefined
+    if (!day) return fallback
+    return {
+      open: day.open === true,
+      from: typeof day.from === 'string' && TIME_PATTERN.test(day.from) ? day.from : fallback.from,
+      to: typeof day.to === 'string' && TIME_PATTERN.test(day.to) ? day.to : fallback.to,
+    }
+  })
+  return { enabled: schedule?.enabled === true, days }
+}
+
+export const SCHEDULE_DAY_NAMES = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo']
+
 export function createEmptyAiSettings(): AiSettings {
   return {
     assistantName: '',
@@ -46,12 +75,14 @@ export function createEmptyAiSettings(): AiSettings {
     businessDescription: '',
     personality: '',
     businessHours: '',
+    schedule: createDefaultSchedule(),
     services: [],
     knowledge: '',
     rules: [],
     extraInstructions: '',
     messages: {
       handoff: '',
+      handoffClosed: '',
       technicalError: '',
       audioFailed: '',
       unsupported: '',
@@ -110,12 +141,14 @@ export function normalizeAiSettings(settings: AiSettings): AiSettings {
     businessDescription: text(settings.businessDescription),
     personality: text(settings.personality),
     businessHours: text(settings.businessHours),
+    schedule: normalizeSchedule(settings.schedule),
     services,
     knowledge: text(settings.knowledge),
     rules,
     extraInstructions: text(settings.extraInstructions),
     messages: {
       handoff: text(settings.messages?.handoff),
+      handoffClosed: text(settings.messages?.handoffClosed),
       technicalError: text(settings.messages?.technicalError),
       audioFailed: text(settings.messages?.audioFailed),
       unsupported: text(settings.messages?.unsupported),
@@ -185,6 +218,17 @@ export function validateAiSettings(
   AI_SETTINGS_MESSAGE_KEYS.forEach((key) => {
     checkLength(`messages.${key}`, settings.messages[key], limits.short)
   })
+
+  if (settings.schedule.enabled) {
+    if (!settings.schedule.days.some((day) => day.open)) {
+      errors.schedule = 'Marca al menos un día en que el equipo atiende.'
+    }
+    settings.schedule.days.forEach((day, index) => {
+      if (day.open && day.from >= day.to) {
+        errors[`schedule.${index}`] = 'La hora de cierre debe ser posterior a la de apertura.'
+      }
+    })
+  }
 
   const { temperature, maxTokens } = settings
   if (

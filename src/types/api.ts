@@ -159,8 +159,22 @@ export interface AiService {
   price: string
 }
 
+/** Un día de la semana: si el equipo atiende y de qué hora a qué hora ("HH:MM", 24 h). */
+export interface DaySchedule {
+  open: boolean
+  from: string
+  to: string
+}
+
+/** `days` va de lunes (0) a domingo (6). Con `enabled` apagado se asume siempre abierto. */
+export interface BusinessSchedule {
+  enabled: boolean
+  days: DaySchedule[]
+}
+
 export interface AiSettingsMessages {
   handoff: string
+  handoffClosed: string
   technicalError: string
   audioFailed: string
   unsupported: string
@@ -178,6 +192,7 @@ export interface AiSettings {
   businessDescription: string
   personality: string
   businessHours: string
+  schedule: BusinessSchedule
   services: AiService[]
   knowledge: string
   rules: string[]

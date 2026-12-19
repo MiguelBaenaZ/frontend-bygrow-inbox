@@ -11,7 +11,8 @@ import { Field } from '@/features/ai-settings/form-parts'
 import type { AiSettingsLimits, AiSettingsMessages } from '@/types/api'
 
 const MESSAGE_LABELS: Record<AiSettingsMessageKey, string> = {
-  handoff: 'Pasar con un asesor',
+  handoff: 'Pasar con un asesor (en horario)',
+  handoffClosed: 'Pidió un asesor fuera de horario',
   technicalError: 'Error técnico',
   audioFailed: 'Nota de voz no entendida',
   unsupported: 'Tipo de mensaje no soportado',

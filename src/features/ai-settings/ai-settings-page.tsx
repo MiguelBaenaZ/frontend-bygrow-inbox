@@ -32,6 +32,7 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Skeleton } from '@/components/ui/skeleton'
 import { Switch } from '@/components/ui/switch'
+import { ScheduleEditor } from '@/features/ai-settings/schedule-editor'
 import { Textarea } from '@/components/ui/textarea'
 import {
   DEFAULT_TEMPERATURE,
@@ -510,20 +511,25 @@ function AiSettingsEditor({ initial }: { initial: AiSettingsResponse }) {
                 title="Horario de atención"
                 description="Cuándo hay personas disponibles para responder."
               >
+                <ScheduleEditor
+                  schedule={settings.schedule}
+                  errors={errors}
+                  onChange={(schedule) => patchSettings({ schedule })}
+                />
                 <Field
                   id="business-hours"
-                  label="Horario de atención"
+                  label="Nota sobre el horario (opcional)"
                   value={settings.businessHours}
                   max={limits.short}
                   error={errors.businessHours}
-                  hint="El asistente puede usar este horario para responder sobre disponibilidad."
+                  hint="Por ejemplo, festivos o excepciones. El asistente la suma al horario cuando responde sobre disponibilidad."
                 >
                   {(aria) => (
                     <Textarea
                       id="business-hours"
                       value={settings.businessHours}
                       onChange={(event) => patchSettings({ businessHours: event.target.value })}
-                      placeholder="Lunes a viernes, 8:00 a. m. a 6:00 p. m. Sábados, 9:00 a. m. a 1:00 p. m."
+                      placeholder="No atendemos festivos."
                       className="min-h-20"
                       {...aria}
                     />

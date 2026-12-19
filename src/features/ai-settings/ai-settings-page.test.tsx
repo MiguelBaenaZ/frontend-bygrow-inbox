@@ -5,6 +5,7 @@ import { createMemoryRouter, RouterProvider } from 'react-router-dom'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
 import { AiSettingsPage } from '@/features/ai-settings/ai-settings-page'
+import { createDefaultSchedule } from '@/features/ai-settings/ai-settings-utils'
 import type {
   AiSettings,
   AiSettingsLimits,
@@ -23,6 +24,7 @@ const limits: AiSettingsLimits = {
 
 const defaultMessages: AiSettingsMessages = {
   handoff: 'Te paso con un asesor para que te ayude.',
+  handoffClosed: 'Ahora no hay equipo. Horario: {horario}.',
   technicalError: 'Tuvimos un problema técnico. Inténtalo de nuevo.',
   audioFailed: 'No pude escuchar la nota de voz. ¿Me lo escribes?',
   unsupported: 'Por ahora solo puedo leer mensajes de texto.',
@@ -36,12 +38,14 @@ function baseSettings(overrides: Partial<AiSettings> = {}): AiSettings {
     businessDescription: 'Agencia de crecimiento',
     personality: '',
     businessHours: 'Lunes a viernes, 8:00 a. m. a 6:00 p. m.',
+    schedule: createDefaultSchedule(),
     services: [],
     knowledge: '',
     rules: [],
     extraInstructions: '',
     messages: {
       handoff: '',
+      handoffClosed: '',
       technicalError: '',
       audioFailed: '',
       unsupported: '',

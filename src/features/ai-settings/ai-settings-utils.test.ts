@@ -35,6 +35,7 @@ function settingsWith(overrides: Partial<AiSettings> = {}): AiSettings {
     extraInstructions: '  Cierra con una pregunta  ',
     messages: {
       handoff: '  Te paso con un asesor  ',
+      handoffClosed: '  Fuera de horario  ',
       technicalError: '  Error técnico  ',
       audioFailed: '  No entendí la nota de voz  ',
       unsupported: '  Tipo no soportado  ',
@@ -64,6 +65,7 @@ describe('normalizeAiSettings', () => {
     expect(normalized.extraInstructions).toBe('Cierra con una pregunta')
     expect(normalized.messages).toEqual({
       handoff: 'Te paso con un asesor',
+      handoffClosed: 'Fuera de horario',
       technicalError: 'Error técnico',
       audioFailed: 'No entendí la nota de voz',
       unsupported: 'Tipo no soportado',
